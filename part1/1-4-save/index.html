@@ -1502,31 +1502,32 @@
 that works for any problem. Your agent is built from that method in Part 2.</p>
 </div>
 <h2 id="keep-the-answer">Keep the answer</h2>
-<p>Work in the Canvas board that has your best 1.3 answer.</p>
+<p>Work in the Canvas thread that has your best 1.3 answer.</p>
 <ol>
 <li>
-<p><strong>Name and pin the board.</strong> Open the board's <strong>⋯</strong> menu (top right). Choose <strong>Rename</strong> and call it
-   <strong><code>Night shift triage</code></strong>, then open <strong>⋯</strong> again and choose <strong>Pin canvas</strong> so it stays at the top of your
-   Canvas list.</p>
+<p><strong>Name and pin the thread.</strong> Open the thread's <strong>⋯</strong> menu (top right). Choose <strong>Rename</strong> and call it
+   <strong><code>Night shift triage</code></strong>, then open <strong>⋯</strong> again and choose <strong>Pin thread</strong> so it stays at the top of
+   <strong>Threads → Threads overview</strong>.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/21a-board-menu.png" data-desc-position="bottom"><img alt="21a-board-menu" loading="lazy" src="../../img/21a-board-menu.png"></a></p>
-<p><em>(1) The board menu, (2) Rename: call it Night shift triage, (3) Pin canvas: keeps it at the top of your list.</em></p>
+<p><em>(1) The thread menu, (2) Rename: call it Night shift triage, (3) Pin thread: keeps it under Pinned in Threads overview.</em></p>
 </li>
 <li>
-<p><strong>Put the answer on the board as a card.</strong> Canvas answers live in the chat; a card keeps one on the
-   board where you and your table can see it. In the chat, send:</p>
+<p><strong>Put the answer on the board as a card.</strong> Select <strong>Canvas</strong> (top right) to open the thread's board
+   beside the chat. Canvas answers live in the chat; a card keeps one on the board where you and your
+   table can see it. In the chat, send:</p>
 <div class="highlight"><pre><span></span><code>Put your last answer (the STATUS / SEVERITY / CAUSE / EVIDENCE / NEXT STEP answer) on this board
 as a card titled "Known-good answer". Do not call any integrations.
 </code></pre></div>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/21b-keep-answer.png" data-desc-position="bottom"><img alt="21b-keep-answer" loading="lazy" src="../../img/21b-keep-answer.png"></a></p>
-<p><em>(1) The request, (2) Canvas confirms the card, (3) the card appears on the board behind the chat.</em></p>
+<p><em>(1) Canvas opens the board, (2) the request, (3) the card appears on the board beside the chat.</em></p>
 </li>
 <li>
-<p><strong>Look at the card.</strong> Collapse the chat (the panel menu next to <strong>Sandbox Connected</strong> →
-   <strong>Collapsed</strong>), then <strong>Auto layout → Fit to view</strong> in the right-hand toolbar.</p>
+<p><strong>Look at the card.</strong> Select <strong>View</strong> on the <strong>Added to canvas</strong> note in the chat, then the full-screen icon
+   at the top right of the card to read it full size.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/21c-answer-card.png" data-desc-position="bottom"><img alt="21c-answer-card" loading="lazy" src="../../img/21c-answer-card.png"></a></p>
 <p><em>(1) Your known-good answer as a card, (2) the CAUSE with the change ID: proof the method finds a real root cause.</em></p>
 <p>It is your known-good example: proof that the method finds a real root cause, cites the change ID
-and sets a severity you can defend. Open the chat again from the left-hand toolbar when you are done.</p>
+and sets a severity you can defend. Close the card when you are done; it stays on the board.</p>
 </li>
 </ol>
 <h2 id="turn-your-prompt-into-a-method">Turn your prompt into a method</h2>
@@ -1590,7 +1591,7 @@ not a switch change.</p>
 </div>
 <h2 id="before-the-break">Before the break</h2>
 <p>The proctors now clear the standing fault. Take two minutes to run your general method once more, pointed at the service that had the fault, <strong>PseudoCo's branch wired users</strong>. Paste
-this into a <strong>new</strong> Canvas board (or your own wording, with the same service):</p>
+this into a <strong>new</strong> Canvas thread (or your own wording, with the same service):</p>
 <div class="highlight"><pre><span></span><code>You are the night-shift engineer for PseudoCo's branch wired users.
 Each run, answer one question: is anything hurting it, and what should happen next?
 
@@ -1606,7 +1607,14 @@ Each run, answer one question: is anything hurting it, and what should happen ne
    If STATUS is healthy and an open ticket's problem is now fixed, resolve that ticket: a work note
    with the evidence, a comment telling the caller what fixed it, then state resolved with close_code
    "Solved (Permanently)" and close_notes naming the change that fixed it.
+
+Run this check now.
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Keep the last line</p>
+<p>The method describes a role ("You are the night-shift engineer…"). Without <strong>Run this check now.</strong>
+Canvas may take it as background instructions and only ask what to check.</p>
+</div>
 <p>It should come back <code>STATUS: healthy</code> and name the change ticket that backed out the Leaf1 change.
 A method that finds the fault and then reports healthy after the fix is one you can trust.</p>
 <p>The back-out does <strong>not</strong> close your ticket. Branch-ops only adds a note: <em>change implemented, please verify</em>.
@@ -1623,7 +1631,7 @@ comment to the caller (scroll down for its evidence and the branch-ops note).</e
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/21d-healthy.png" data-desc-position="bottom"><img alt="21d-healthy" loading="lazy" src="../../img/21d-healthy.png"></a></p>
 <p><em>(1) STATUS healthy after the fix, (2) CAUSE names both tickets: the change that broke the ports and the one that restored them.</em></p>
 <ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> Your board is named <strong>Night shift triage</strong>, pinned, and has the <strong>Known-good answer</strong> card.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> Your thread is named <strong>Night shift triage</strong>, pinned, and its board has the <strong>Known-good answer</strong> card.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> Your general triage method is saved in a note.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> After the fault is cleared, your method returns <code>STATUS: healthy</code> and resolves your Branch-1 ticket
       with the change that fixed it.</li>

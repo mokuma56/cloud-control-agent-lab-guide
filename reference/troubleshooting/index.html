@@ -1437,6 +1437,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#an-integration-shows-incomplete-setup-in-home-integrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An integration shows "Incomplete setup" in Home → Integrations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#canvas-looks-at-hyperfabric-usc-hf-leaf12-instead-of-the-meraki-cloud-fabric" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1624,6 +1635,50 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#this-product-key-is-already-in-use-by-another-connector-in-this-tenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "This Product key is already in use by another connector in this tenant"
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#studio-says-schedule-status-unavailable-after-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Studio says "Schedule status unavailable" after Schedule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it-live-again-says-the-room-is-in-wan-watch-409" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Run it live again" says the room is in WAN Watch (409)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mission-controls-wan-watch-panel-is-empty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mission Control's WAN Watch panel is empty
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#my-wan-tile-stays-striped-qos-applied-after-my-second-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1694,15 +1749,20 @@
 <ul>
 <li>Studio → <strong>Manage → Integrations</strong>: does <strong>Lab Tools Production</strong> (Tenant) show <strong>Configured</strong>? If it
   shows <strong>Configure</strong>, select it and paste your seat token.</li>
-<li>Canvas → <strong>Integrations → Custom Integrations</strong>: does <strong>Lab Tools Production</strong> show <strong>Your credential:
-  Saved</strong> and <strong>Enabled for me</strong> ticked?</li>
-<li>Start a <strong>new</strong> board after adding the credential; an open board may not pick it up.</li>
+<li><strong>Home → Integrations</strong> (list view): does <strong>Lab Tools Production</strong> show <strong>Your credential: Saved</strong> and
+  <strong>Enabled for me</strong> on?</li>
+<li>Start a <strong>new</strong> thread after adding the credential; an open thread may not pick it up.</li>
 <li>Name it in your prompt: "Using <strong>Lab Tools Production</strong>, …". If Canvas also lists an older <strong>Lab Tools</strong>,
   it may try that one first and be refused; that is harmless.</li>
 </ul>
+<h2 id="an-integration-shows-incomplete-setup-in-home-integrations">An integration shows "Incomplete setup" in Home → Integrations</h2>
+<p>Expected for <strong>My Lab Tools - REST</strong> and other integrations you built in Studio for your agent: the list
+says "API files not configured in Canvas" because Canvas does not use them. Leave them on; your agent still
+does. Only <strong>Lab Tools Production</strong>, <strong>PseudoCo Service Desk</strong> and (in Part 3) <strong>WAN Tools</strong> need
+<strong>Catalog ready</strong> and <strong>Your credential: Saved</strong>.</p>
 <h2 id="canvas-looks-at-hyperfabric-usc-hf-leaf12-instead-of-the-meraki-cloud-fabric">Canvas looks at Hyperfabric (USC-HF-LEAF1/2) instead of the Meraki Cloud Fabric</h2>
 <p>Canvas did not get the PseudoCo environment reference, which comes with Lab Tools Production. Check that
-it is <strong>Enabled for me</strong> with your credential saved (above), start a <strong>new</strong> board, and ask again. You can
+it is <strong>Enabled for me</strong> with your credential saved (above), start a <strong>new</strong> thread, and ask again. You can
 also say it outright: "the Meraki Cloud Fabric, org USC-Engineering, network SITE-105".</p>
 <h2 id="missing-or-invalid-bearer-token-401">"missing or invalid bearer token" (401)</h2>
 <p>Your seat token was mistyped, has a trailing space, or belongs to an earlier session (tokens change
@@ -1742,7 +1802,7 @@ after the stop and run the check again. <code>get_light_status</code> shows whet
 (<code>minutes=5</code>). If events still arrive, call <code>stop_my_lane</code> again (it is safe to repeat) and tell a proctor.</p>
 <h2 id="canvas-shows-there-is-an-issue-connecting-to-this-canvas">Canvas shows "There is an issue connecting to this canvas"</h2>
 <p>The chat reconnects by itself. If the answer seems to disappear, reload the page; finished answers
-are kept on the board.</p>
+are kept in the thread.</p>
 <h2 id="a-caution-sign-next-to-my-agent-stale-skills">A caution sign next to my agent ("stale skills")</h2>
 <p>In <strong>Studio → Manage → Applications</strong>, a caution sign next to your agent opens <em>Products with stale
 skills</em> and names an integration (for example your own My Lab Tools - MCP). Studio's
@@ -1757,8 +1817,7 @@ the seat token from the card. After the proctor rotates tokens between sessions,
 on purpose.</p>
 <h2 id="canvas-or-my-agent-cannot-see-pseudoco-service-desk">Canvas or my agent cannot see PseudoCo Service Desk</h2>
 <p>Check <strong>Studio → Manage → Integrations → PseudoCo Service Desk</strong> shows <strong>Configured</strong>, and in
-<strong>Canvas → Integrations → Custom Integrations</strong> that it shows <strong>Your credential: Saved</strong> and <strong>Enabled for
-me</strong>. In the agent, ask Studio to "add my integration PseudoCo Service Desk", then rerun a test.</p>
+<strong>Home → Integrations</strong> (list view) that it shows <strong>Your credential: Saved</strong> and <strong>Enabled for me</strong>. In the agent, ask Studio to "add my integration PseudoCo Service Desk", then rerun a test.</p>
 <h2 id="the-agent-answers-duplicate-true-when-it-opens-a-ticket">The agent answers "duplicate: true" when it opens a ticket</h2>
 <p>That is the Service Desk protecting you: an open ticket already covers the same service, so no second one
 was opened. The agent should work the ticket it returns. If it keeps calling <code>create_incident</code>, add to its
@@ -1776,6 +1835,19 @@ they can open one for your seat only.</p>
 night. Make sure your lane is running, then trigger your agent (<strong>Test</strong> in Studio, or its next scheduled
 slot). When your card turns <strong>Resolved</strong>, the timeline, response times, tickets and <strong>Replay the night</strong>
 fill in. Tickets stay in your queue either way: the <strong>Tickets</strong> panel still lists them.</p>
+<h2 id="this-product-key-is-already-in-use-by-another-connector-in-this-tenant">"This Product key is already in use by another connector in this tenant"</h2>
+<p>Another seat already saved an integration with that key. Select <strong>Back</strong> to <strong>Configure</strong>, set <strong>Product key</strong> to
+the per-seat value in the guide's table (for example <code>night-watch-console-t1-a</code>), then <strong>Save draft</strong>. The token you
+pasted is kept.</p>
+<h2 id="studio-says-schedule-status-unavailable-after-schedule">Studio says "Schedule status unavailable" after Schedule</h2>
+<p>The schedule usually saved anyway. Select <strong>Retry</strong> in the notice: the badge shows <strong>Scheduled</strong> and the Schedule
+card shows your run time. If it still says unavailable, reload the page.</p>
+<h2 id="run-it-live-again-says-the-room-is-in-wan-watch-409">"Run it live again" says the room is in WAN Watch (409)</h2>
+<p>The proctor has not switched the room back to Night Watch yet (start of Part 4). Your Night Watch night is safe;
+wait for the switch and select <strong>Run it live again</strong> once more.</p>
+<h2 id="mission-controls-wan-watch-panel-is-empty">Mission Control's WAN Watch panel is empty</h2>
+<p>The panel shows your seat's WAN Watch night from the lab server's record. It is empty if your seat never ran WAN
+traffic, or after a proctor reset or a lab server restart (both clear it). The Night Watch panels are not affected.</p>
 <h2 id="my-wan-tile-stays-striped-qos-applied-after-my-second-run">My WAN tile stays striped (QoS applied) after my second run</h2>
 <p>Open the run's report. <code>window_after_qos: false</code> means the run came less than about 8 minutes after
 <code>apply_my_qos</code>: the window it read is from before the change. <code>window_partial: true</code> means the window is not

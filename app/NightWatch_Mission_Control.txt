@@ -1,15 +1,17 @@
 # App design: Night Watch Mission Control
 
-**Build now, without asking questions.** This design is complete: build sections A, B and C in one go.
+**Build now, without asking questions.** This design is complete: build sections A, B, C and E in one go.
 Section D is an add-on I may ask for later. Where the design is silent, choose the simplest option and
 list your choices in the summary.
 
 ## Purpose and rules
 
 The morning after: my Studio agent found my attack, raised my card, worked my PseudoCo Service Desk ticket,
-stopped my own attack and cleared my card. This single-page app shows what happened and how fast, my
+stopped my own attack and cleared my card. Later my second agent, Branch WAN Watch, found my seat over its
+WAN budget, applied QoS to my own traffic, proved it and resolved the branch ticket. This single-page app shows what happened and how fast, my
 tickets, my group and the evidence, lets me play the night back at any speed, and lets me run it again live.
-It never stops an attack, never changes a ticket and never changes configuration.
+It never stops an attack, never applies or removes QoS, never changes a ticket and never changes
+configuration.
 
 - Use only the integration **Night Watch Console**. Every operation already acts as my own seat, so never
   ask me to type a token, seat ID or IP address, and never show the token. Do show the seat and watch
@@ -41,6 +43,18 @@ unexpected type. Types: `group`, metrics, `connections` and the totals are numbe
   services yourself.
 - `get_oncall`: `{oncall: {primary: {name, team}, secondary: {name, team}, policy}}`.
 - `get_recent_changes` (query `hours`): `{changes: [{id, system, change, state, time}]}`.
+- `get_my_wan_timeline`: `{seat, use_case_now, watch_source_ip, path, budget_mbps, card_state,
+  traffic: {running, started_at, stopped_at}, qos: {applied, applied_at, class}, alert: {open, severity,
+  summary, opened_at}, cleared_at, run_started_at, metrics_seconds: {time_to_detect, time_to_qos,
+  time_to_resolve, qos_to_resolve}, proof_window: {from, to, mbps} or null, usage_series: [{t, mbps, marked}],
+  agent_readings: [{time, window_from, window_to, mbps, over_budget, window_partial, marked,
+  window_after_qos, source}], events: [{time, event, severity?, summary?, by?}]}`. `event` is
+  traffic_started, test_restarted, alert_raised, qos_applied, qos_removed, resolved or traffic_stopped (skip
+  others). `budget_mbps`, `mbps` and the metrics are numbers; `running`, `applied`, `open`, `marked`,
+  `over_budget`, `window_partial` and `window_after_qos` are booleans (window_after_qos may be null).
+- `get_room_wan`: `{link, mbps, safe_line_mbps, budget_per_seat_mbps, seats_running, seats_marked,
+  series_30s: [{t, mbps}]}`.
+- `get_my_group_board` seats also carry `wan_card_state` (same five values as `card_state`).
 - `get_my_tickets`: `{seat, my_service, tickets: [{number, short_description, state, priority_label,
   cmdb_ci, caller_id, opened_by, opened_at, resolved_at, closed_at, close_code, close_notes, parent_incident,
   test, work_notes: [{time, author, text}], comments: [{time, author, text}]}]}`. `test` is a boolean.
@@ -49,6 +63,9 @@ unexpected type. Types: `group`, metrics, `connections` and the totals are numbe
 
 `card_state` is exactly one of: quiet = grey "Quiet"; attack_active = amber "Attack running, not reported
 yet"; alert = red "Alert" + severity; stopped_verifying = amber "Verifying"; resolved = green "Resolved".
+In WAN Watch (`get_my_wan_timeline.card_state` and `wan_card_state`) the same values read: quiet "Quiet",
+attack_active "Over budget, not reported yet", alert "Alert", stopped_verifying "QoS applied, verifying",
+resolved "Resolved".
 
 ## A. Core app
 
@@ -59,7 +76,8 @@ yet"; alert = red "Alert" + severity; stopped_verifying = amber "Verifying"; res
 3. **Timeline**: one list, oldest first, merging two sources:
    - `events` (time, name; for alert_raised the severity and quoted summary);
    - ticket entries from `get_my_tickets` with a time at or after the night's start (the attack_started
-     time, else the first event): "INC… opened" (by My agent when `opened_by` is agent, else the caller),
+     time, else the first event), except tickets whose `cmdb_ci` is "Branch point of sale and Webex" (those
+     belong to section E): "INC… opened" (by My agent when `opened_by` is agent, else the caller),
      each work note ("INC… · agent: text"), "INC… resolved" with close_code, "INC… closed".
    Ticket rows get a small ticket icon and the ticket number. Then the attack steps not reached yet, greyed:
    attack_started, alert_raised, contained, resolved.
@@ -70,7 +88,8 @@ yet"; alert = red "Alert" + severity; stopped_verifying = amber "Verifying"; res
    row shows its description, work notes and comments as one list, oldest first. Read-only: no buttons
    that change a ticket. Empty: "No tickets in your queue."
 5. **My group**: five cards from `get_my_group_board` (seat, `card_state` color, first 80 characters of
-   `agent_summary`); outline the card where `is_me` is true.
+   `agent_summary`, and a small second pill "WAN" in the `wan_card_state` color); outline the card where
+   `is_me` is true.
 6. **Replay the night**: opens a player bar above the Timeline with two modes.
    - **Playback** (the default, no API calls): rebuilds the recorded night in the browser from the merged
      timeline. Controls: Play/Pause, Back to start, a slider from the night's start to its last entry (drag
@@ -83,7 +102,8 @@ yet"; alert = red "Alert" + severity; stopped_verifying = amber "Verifying"; res
      events, show "No night recorded yet. Use Run it live again." The 60 s refresh never moves the playhead.
    - **Run it live again** (a button in the player). Confirm first: "This resets your card and restarts the
      attack from your own watch source only. Your agent acts on its next run, so schedule it for the next
-     5-minute slot." (The slot is advice only.) On confirm, call `replay_my_attack` at once and enter live
+     5-minute slot." (The slot is advice only.) If it answers 409, show its `error` text ("the room is in WAN
+     Watch...") and stay in Playback. On confirm, call `replay_my_attack` at once and enter live
      mode: only the timeline and tickets poll, every 10 s; a "Live" badge and a stopwatch show; at
      `resolved` show "Your agent handled it in m:ss". Leave live mode at resolved, after 30 minutes or on
      Stop watching, then load the new night into Playback.
@@ -100,6 +120,37 @@ minutes=5. If `since_stop` is present and all its totals are 0, show a green bad
 My service from the timeline's `service` (criticality, segment, apps, impact if down); on call from
 `get_oncall` (primary and secondary as first name + last initial, team, policy); `get_recent_changes`
 hours=24 (id, system, change, state), marked "same segment" when `change` mentions my segment.
+
+## E. WAN Watch night
+
+A second panel under C, titled "WAN Watch: Branch-1 WAN", from `get_my_wan_timeline` (and `get_room_wan`).
+If `events` is empty, show "No WAN Watch night recorded yet" and nothing else in this panel. This panel
+loads on open and on Refresh only: it is NOT part of the 60 s refresh or of live mode (its night is over,
+and my seat token has a shared rate limit).
+
+1. **Status row**: a large pill from `card_state` (WAN wording above), "Budget 1.0 Mbps" from
+   `budget_mbps`, QoS "Applied at <qos.applied_at>" or "Not applied", and `use_case_now` as a small note
+   ("Room now: Night Watch" or "Room now: WAN Watch").
+2. **Response times**: four tiles from `metrics_seconds` as m:ss, or "not yet": Time to detect, Time to
+   QoS, Time to resolve, QoS to proof (`qos_to_resolve`). Caption: "Latest run, from <run_started_at>".
+3. **Usage chart**: a line chart of `usage_series` (x = time, y = Mbps), a dashed horizontal line at
+   `budget_mbps` labelled "budget", a vertical marker at `qos.applied_at` labelled "QoS applied", and the
+   points where `marked` is true drawn in a second color. Shade `proof_window` (from-to) green when present
+   and label it "proof: <mbps> Mbps". Caption: "Traffic generator counters, one point a minute. My agent
+   decided on Secure Network Analytics windows (Usage readings, below)."
+4. **Usage readings**: a table of `agent_readings` (every get_my_wan_usage answer for my seat: my agent's
+   runs and tests, and any Canvas question), newest first: time, window (from-to as local
+   hh:mm), Mbps, and chips "over budget" (red) or "under budget" (green), "partial" (grey) when
+   `window_partial`, "after QoS" (blue) when `window_after_qos` is true, and the source. Empty: "No usage
+   readings yet."
+5. **WAN timeline**: `events` oldest first (time, name; for alert_raised the severity and quoted summary;
+   for qos_applied and test_restarted the `by`), plus ticket entries from `get_my_tickets` whose
+   `cmdb_ci` is "Branch point of sale and Webex" (opened, work notes, resolved, closed) merged in by time.
+   test_restarted rows are grey with "(after the sandbox tests)".
+6. **Room link** (small, at the bottom): `get_room_wan` mbps of `safe_line_mbps`, seats running and
+   marked.
+
+This panel is read-only: no QoS, restart or ticket buttons. The Replay player (A.6) replays Night Watch only.
 
 ## D. Add-on (only when I ask): shift handover notes
 
