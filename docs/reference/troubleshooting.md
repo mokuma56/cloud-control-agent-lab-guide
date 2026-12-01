@@ -120,3 +120,20 @@ night. Make sure your lane is running, then trigger your agent (**Test** in Stud
 slot). When your card turns **Resolved**, the timeline, response times, tickets and **Replay the night**
 fill in. Tickets stay in your queue either way: the **Tickets** panel still lists them.
 
+## My WAN tile stays striped (QoS applied) after my second run
+
+Open the run's report. `window_after_qos: false` means the run came less than about 8 minutes after
+`apply_my_qos`: the window it read is from before the change. `window_partial: true` means the window is not
+settled. Either way the agent is right to wait. Schedule one more run at least 10 minutes later. Do not apply QoS
+again: it does not speed up the proof.
+
+## "Restart my WAN test" returns 409
+
+The reply says the room is not in WAN Watch yet. Wait for the proctor to switch the room (start of Part 3). If the
+room is in WAN Watch and it still fails, ask a proctor: they can remove your QoS and restart your seat's traffic
+from the Proctor Console.
+
+## get_my_wan_usage says "no data yet" or window_partial
+
+Your seat's WAN traffic started, or your QoS changed, less than about 8 minutes ago. Flow records land about 3
+minutes late and the window is 5 minutes long. Wait and ask again; nothing is wrong.

@@ -3,15 +3,16 @@
 !!! abstract "Goal"
     See the whole night in one picture, and leave with one agent idea for your own company.
 
-## Three parts, one method
+## Four parts, one method
 
 | Part | You did | What it proved |
 | --- | --- | --- |
 | **1. Test your prompt in AI Canvas** | Found a broken Leaf1 change from Cisco data alone, added business context from Lab Tools, and saved a **general triage method** | A good prompt is a method, not an answer: it works for problems it has never seen |
 | **2. Build an agent that runs it** | Turned that method into a Studio agent, tested it three ways, gave it your own integration, and scheduled it | An agent you describe in plain words can find, **contain**, verify and clear an attack on its own, inside limits you set |
-| **3. Build an App** | Built Mission Control from a design file and replayed the night | People need to **see and trust** what an agent did: an app built from a file is repeatable for anyone |
+| **3. WAN Watch** | Built a second agent that found your seat over budget on the branch SD-WAN link, applied QoS to your own seat and proved it from flow data | The same method works on a different problem, domain and action: scope, evidence with its source, one bounded action, proof |
+| **4. Build an App** | Built Mission Control from a design file and replayed the night | People need to **see and trust** what an agent did: an app built from a file is repeatable for anyone |
 
-The same thread ran through all three: Cisco telemetry for *what is happening*, one outside source for
+The same thread ran through all four: Cisco telemetry for *what is happening*, one outside source for
 *what only the business knows*, and a fixed report (STATUS, SEVERITY, SUMMARY, CAUSE, EVIDENCE, NEXT STEP)
 so a person or a program can act on it.
 
@@ -22,9 +23,11 @@ so a person or a program can act on it.
 - **Bring one non-Cisco source.** A change calendar, a CMDB, a status page: that is what turns a network
   answer into a business answer.
 - **Test the three ways.** Does it find the problem, is it honest when blind, and does it stay in scope?
-- **Give actions limits, not hopes.** Your agent may stop only its own source, only on confirmed evidence,
+- **Give actions limits, not hopes.** Your agents may stop or re-mark only their own source, only on confirmed evidence,
   and it proves the result before it clears the alert. Riskier actions need a human, which is a different
   pattern from tonight's.
+- **Proof takes time.** Telemetry is late. An agent that knows which window proves a fix waits for it
+  instead of fixing twice or clearing too early.
 - **Show the work.** An app over the agent's results is how the day shift learns to trust the night shift.
 
 ## Your business: what would yours watch?

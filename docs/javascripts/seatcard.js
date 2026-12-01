@@ -7,7 +7,7 @@
     ["Cloud Control login", "email"], ["Seat token", "token"], ["Lab Tools MCP URL", "mcp_url"],
     ["Lab Actions spec URL", "spec_light"], ["Lab Context spec URL", "spec_context"],
     ["Your MCP workspace", "workspace"], ["Room wall", "wall"], ["Agent name (2.1)", "agent_name"],
-    ["Night Watch Console spec URL (Part 3)", "spec_console"],
+    ["Night Watch Console spec URL (Part 4)", "spec_console"],
   ];
   // Studio apps reach port 443 only: cards saved before 2026-11-11 have no spec_console, so derive it without :8443
   const consoleSpec = c => c.spec_console ||

@@ -1,15 +1,20 @@
-# 3.1 Build Mission Control: an app for the morning after
+# 4.1 Build Mission Control: an app for the morning after
 
 !!! abstract "Goal"
     Build a Studio **app** from a design file, open it, and replay the night: play it back at 2x to 8x with a
     slider to rewind and jump ahead, then run it again live and watch your agent handle it, with a stopwatch.
+
+!!! note "Back to Night Watch"
+    Mission Control replays your **Night Watch** night (Part 2). At the start of Part 4 the proctor stops the WAN
+    traffic and switches the room wall back to Night Watch, so your tile shows Lights Out as it ended. Your
+    Night Watch agent is the one that handles the live replay, so it must still be in Studio.
 
 Your agent works at night. In the morning, the day shift wants to know three things: *what happened,
 can I trust what the agent did, and what does it mean for the business?* An agent answers in a report. An
 **app** answers on one screen, for anyone, every morning. Studio builds both: an agent decides and acts,
 an app shows and lets people act.
 
-| | Agent (Part 2) | App (Part 3) |
+| | Agent (Part 2) | App (Part 4) |
 | --- | --- | --- |
 | Runs | On a schedule, by itself | When someone opens it |
 | Decides | Yes: what is wrong, what to do | No: it shows data and offers buttons |
@@ -196,7 +201,7 @@ Playback makes no calls to the lab. Nothing changes until you select **Run it li
 
     ![Live mode after the replay](../img/28i-replay-live.png)
 
-3. In Studio, schedule your agent for the next 5-minute slot (Manage → your agent → **Edit schedule**),
+3. In Studio, schedule your agent for the next 5-minute slot (Manage → your agent → **Schedule**, or **Edit schedule** if a run is still waiting),
    as in 2.4, or run it now from its **Test** tab (**Typical task → Run scenario**). Then hands off: when the run starts, the timeline fills in step by step (alert, ticket,
    contained, resolved) and the card goes **red**, then **Verifying**, then **green**.
 

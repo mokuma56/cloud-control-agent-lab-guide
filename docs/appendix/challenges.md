@@ -9,7 +9,8 @@ extra challenges for fast finishers. Each block has a copy button.
 | --- | --- | --- | --- |
 | 1. A change breaks the branch | Part 1 (Canvas) | Users at Branch-1 lose access after a switch change | The proctors, once for the whole room |
 | 2. Something hits your service | Part 2 (your agent) | Your seat's source IP sends hostile traffic to your table's service | The traffic generator, one attack per seat |
-| 3. The night, replayed | Part 3 (your app) | Your attack restarts so you can watch your agent handle it again | You, with Replay the night |
+| 3. The branch is slow | Part 3 (your WAN agent) | Your seat's bulk traffic goes over its budget on the branch SD-WAN link | The traffic generator, one bulk stream per seat |
+| 4. The night, replayed | Part 4 (your app) | Your attack restarts so you can watch your agent handle it again | You, with Replay the night |
 
 Each incident also reaches the **PseudoCo Service Desk**: a user's call becomes a ticket in your queue (Part 1
 and Lights Out), and Canvas or your agent writes the root cause into it.
@@ -195,7 +196,7 @@ plainly when the weather is **not** the cause.
 
 ## F. App add-ons
 
-The 3.1 build includes sections A to C (your night with its tickets and the night player, the evidence,
+The 4.1 build includes sections A to C (your night with its tickets and the night player, the evidence,
 business impact). One add-on remains:
 
 | Add-on | Prompt | Adds |

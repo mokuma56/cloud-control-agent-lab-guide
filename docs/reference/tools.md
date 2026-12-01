@@ -45,6 +45,25 @@ Severity shortcut: critical = P1, major = P2, minor = P3. Writes are limited to 
 **My tickets** (**Log in to Service Desk** on your seat card) shows your queue live and lets you, as the
 caller, **Confirm and close** or **Reopen** a resolved ticket.
 
+## WAN Tools (Part 3)
+
+A third tenant integration (**WAN Tools**, server `/wan`, spec `/openapi-wantools.json`), with the same seat token.
+It acts on your **WAN** tile, not your Night Watch tile.
+
+| Operation | REST | Does | Rules |
+| --- | --- | --- | --- |
+| `get_my_watch_scope` | `GET /wan/v1/lane` | Your seat, watch source IP, and `wan`: path, `budget_mbps` (1.0), `class_when_marked`, `traffic_running`, `marked` | Call first |
+| `get_my_wan_usage` | `GET /wan/v1/wan/usage` | Your source's Mbps in a settled 5-minute window (the 5 minutes that ended 3 minutes ago), with `over_budget`, `previous_window_mbps`, `window_partial`, `marked`, `qos_applied_at`, `since_qos_minutes`, `window_after_qos`, `source` | The decision. `window_partial` is never proof; after QoS, only a window with `window_after_qos: true` proves the fix |
+| `get_room_wan` | `GET /wan/v1/wan/room` | The whole branch link: seats sending, seats marked, total Mbps | Context only |
+| `signal_issue` | `POST /wan/v1/signal` `{"severity", "summary"}` | Your WAN alert on the wall | |
+| `get_light_status` | `GET /wan/v1/status` | Is your WAN alert open? | Check before `clear_issue` |
+| `apply_my_qos` | `POST /wan/v1/wan/qos` | Moves your seat's traffic into the SD-WAN Bulk class (DSCP CS1), which the data center edge polices | Your seat only. 409 if your traffic is not running |
+| `clear_issue` | `POST /wan/v1/clear` | Your WAN alert off | Only after a settled window proves you are under budget |
+| `get_business_services`, `get_recent_changes`, `get_oncall`, `get_saas_status` | `GET /wan/v1/context/...` | The same business context as Lab Tools Production | |
+
+The guide's **Restart my WAN test** button (`POST /v1/wan/restart`, 3.2) is not a WAN Tools operation, so no agent
+can call it.
+
 ## Weather: Open-Meteo Weather Forecast
 
 A public tenant integration with no credential (data CC BY 4.0, [open-meteo.com](https://open-meteo.com)).

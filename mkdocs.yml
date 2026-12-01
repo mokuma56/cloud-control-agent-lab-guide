@@ -102,9 +102,14 @@ nav:
           - "2.3 Build your custom workflow": part2/2-3-custom-workflow.md
           - "2.4 Wire it in and choose how it runs": part2/2-4-wire-schedule.md
           - "2.5 Lights Out": part2/2-5-lights-out.md
-      - "Part 3 - Build an App":
+      - "Part 3 - WAN Watch":
           - part3/index.md
-          - "3.1 Build Mission Control": part3/3-1-mission-control.md
+          - "3.1 Connect WAN Tools": part3/3-1-connect-wan-tools.md
+          - "3.2 Shape and test the WAN agent": part3/3-2-shape-test.md
+          - "3.3 Schedule it and watch": part3/3-3-schedule-watch.md
+      - "Part 4 - Build an App":
+          - part4/index.md
+          - "4.1 Build Mission Control": part4/4-1-mission-control.md
       - Conclusion: conclusion.md
       - "Appendix: Challenge scenarios": appendix/challenges.md
   - Reference:

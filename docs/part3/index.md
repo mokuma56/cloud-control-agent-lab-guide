@@ -1,37 +1,50 @@
-# Part 3: Build an App (3:35 to 3:50)
+# Part 3: WAN Watch, a second agent for the branch link
 
-**The morning after.** Your agent worked the night shift on its own. Now the day shift arrives and asks:
-*what happened, how fast, can we trust it, and can we see it again?* An agent answers in a report. An
-**app** answers on one screen that anyone can open.
+**Incident 3: the branch is slow.** Your security agent's night is over. Now the proctor switches the room
+to **WAN Watch**. Every seat starts sending bulk traffic from its own source IP over the SD-WAN link
+between the data center (SITE-106) and Branch-1. Each seat has a **budget of 1 Mbps** on that link, and
+each seat sends about 1.3 Mbps. A few minutes later a branch manager calls the service desk: *Webex calls at
+the branch keep freezing, uploads crawl*.
 
-In Part 3 you build that app in Cloud Control Studio, not by writing code but from a **design file**: a
-Markdown document that says what the app is for, which data feeds each part of the screen, and what the
-buttons do. Studio turns it into a working app, tests it and runs it. The app puts your night and your
-PseudoCo Service Desk tickets on one timeline. Then you press **Replay the night**: play the night back at
-up to 8x with a slider to rewind, and run it again live to watch your own agent catch your attack, with a
-stopwatch.
+You build a **second agent** with the same pattern as Part 2: watch scope first, evidence from Cisco
+telemetry (this time **Cisco Secure Network Analytics** flow data from the SD-WAN edges), one safe action on
+your own seat, and proof before it clears the alert. The action is **QoS**: your agent moves your seat's
+traffic into the SD-WAN **Bulk** class, which the edge polices, and then proves from a later window that you
+are back under budget.
 
 | Module | Min | You finish with |
 | --- | --- | --- |
-| [3.1 Build Mission Control](3-1-mission-control.md) | 15 | An app built from a design file; the night played back and replayed live |
+| [3.1 Connect WAN Tools](3-1-connect-wan-tools.md) | 10 | WAN Tools configured with your seat token; your first WAN usage reading in Canvas |
+| [3.2 Shape and test the WAN agent](3-2-shape-test.md) | 20 | A second agent: description, three tests passed, Schedule unlocked |
+| [3.3 Schedule it and watch](3-3-schedule-watch.md) | 15 | Your tile goes amber, red, *QoS applied* (striped), then green; the branch ticket resolved |
 
 ```mermaid
 sequenceDiagram
   autonumber
-  participant Y as You
-  participant M as Mission Control app
-  participant C as Night Watch Console
-  participant A as Your agent (scheduled)
-  Y->>M: open the app
-  M->>C: get_my_timeline / get_my_tickets / get_my_group_board
-  C-->>M: what happened, how fast, my tickets, my group
-  Y->>M: Replay the night: Playback at 2x-8x (no calls)
-  Y->>M: Run it live again
-  M->>C: replay_my_attack (reset my card, restart my attack)
-  A->>A: next scheduled run: find, signal, stop, verify, clear
-  M->>C: get_my_timeline + get_my_tickets every 10 s
-  C-->>M: red, ticket notes, striped, green
-  M-->>Y: "Your agent handled it in m:ss"
+  participant A as Your WAN agent
+  participant W as WAN Tools
+  participant S as Secure Network Analytics
+  participant E as SD-WAN edge (SITE-106)
+  participant D as PseudoCo Service Desk
+  A->>W: get_my_watch_scope
+  W-->>A: my seat, my source IP, budget 1.0 Mbps
+  A->>W: get_my_wan_usage
+  W->>S: flows from my source IP only (settled 5-minute window)
+  S-->>A: 1.3 Mbps, over budget
+  A->>W: signal_issue
+  Note over W: your tile turns red on the room wall
+  A->>W: apply_my_qos (my seat only)
+  W->>E: my traffic marked Bulk (DSCP CS1), policed at the edge
+  Note over W: your tile shows QoS applied, verifying
+  A->>D: work notes on the branch ticket, in progress
+  A->>W: next run: get_my_wan_usage (window_after_qos true)
+  S-->>A: well under budget
+  A->>W: clear_issue
+  A->>D: resolve the ticket with the proving window
 ```
 
-The app never stops an attack itself. It shows and it replays; your agent still does the work.
+!!! info "Why a second use case"
+    Part 2's agent found an attack in firewall events. This one finds a capacity problem in flow data, on a
+    different network, with a different action. The **method** is the same: scope, evidence with its source,
+    one bounded action on your own seat, proof, then clear. That is what lets one pattern cover many
+    night-shift jobs.
