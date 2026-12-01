@@ -364,6 +364,8 @@
       
         
       
+        
+      
     
     
     
@@ -894,6 +896,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -916,7 +922,7 @@
   <span class="md-ellipsis">
     
   
-    Part 3 - Build an App
+    Part 3 - WAN Watch
   
 
     
@@ -938,7 +944,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Part 3 - Build an App
+    Part 3 - WAN Watch
   
 
           </label>
@@ -953,14 +959,173 @@
   
   
     <li class="md-nav__item">
-      <a href="../../part3/3-1-mission-control/" class="md-nav__link">
+      <a href="../../part3/3-1-connect-wan-tools/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3.1 Build Mission Control
+    3.1 Connect WAN Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part3/3-2-shape-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Shape and test the WAN agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part3/3-3-schedule-watch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Schedule it and watch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 - Build an App
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 - Build an App
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part4/4-1-mission-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1 Build Mission Control
   
 
     
@@ -1458,6 +1623,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#my-wan-tile-stays-striped-qos-applied-after-my-second-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My WAN tile stays striped (QoS applied) after my second run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restart-my-wan-test-returns-409" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Restart my WAN test" returns 409
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get_my_wan_usage-says-no-data-yet-or-window_partial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_my_wan_usage says "no data yet" or window_partial
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1578,6 +1776,18 @@ they can open one for your seat only.</p>
 night. Make sure your lane is running, then trigger your agent (<strong>Test</strong> in Studio, or its next scheduled
 slot). When your card turns <strong>Resolved</strong>, the timeline, response times, tickets and <strong>Replay the night</strong>
 fill in. Tickets stay in your queue either way: the <strong>Tickets</strong> panel still lists them.</p>
+<h2 id="my-wan-tile-stays-striped-qos-applied-after-my-second-run">My WAN tile stays striped (QoS applied) after my second run</h2>
+<p>Open the run's report. <code>window_after_qos: false</code> means the run came less than about 8 minutes after
+<code>apply_my_qos</code>: the window it read is from before the change. <code>window_partial: true</code> means the window is not
+settled. Either way the agent is right to wait. Schedule one more run at least 10 minutes later. Do not apply QoS
+again: it does not speed up the proof.</p>
+<h2 id="restart-my-wan-test-returns-409">"Restart my WAN test" returns 409</h2>
+<p>The reply says the room is not in WAN Watch yet. Wait for the proctor to switch the room (start of Part 3). If the
+room is in WAN Watch and it still fails, ask a proctor: they can remove your QoS and restart your seat's traffic
+from the Proctor Console.</p>
+<h2 id="get_my_wan_usage-says-no-data-yet-or-window_partial">get_my_wan_usage says "no data yet" or window_partial</h2>
+<p>Your seat's WAN traffic started, or your QoS changed, less than about 8 minutes ago. Flow records land about 3
+minutes late and the window is 5 minutes long. Wait and ask again; nothing is wrong.</p>
 
 
 

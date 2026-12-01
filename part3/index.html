@@ -13,7 +13,7 @@
         <link rel="prev" href="../part2/2-5-lights-out/">
       
       
-        <link rel="next" href="3-1-mission-control/">
+        <link rel="next" href="3-1-connect-wan-tools/">
       
       
         
@@ -24,7 +24,7 @@
     
     
       
-        <title>Part 3: Build an App (3:35 to 3:50) - LTROPS-2623 Build a Network Agent in Cisco Cloud Control That Troubleshoots Anything While You Sleep</title>
+        <title>Part 3: WAN Watch, a second agent for the branch link - LTROPS-2623 Build a Network Agent in Cisco Cloud Control That Troubleshoots Anything While You Sleep</title>
       
     
     
@@ -87,7 +87,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#part-3-build-an-app-335-to-350" class="md-skip">
+        <a href="#part-3-wan-watch-a-second-agent-for-the-branch-link" class="md-skip">
           Skip to content
         </a>
       
@@ -122,7 +122,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Part 3: Build an App (3:35 to 3:50)
+              Part 3: WAN Watch, a second agent for the branch link
             
           </span>
         </div>
@@ -353,6 +353,8 @@
   
     
     
+      
+        
       
         
       
@@ -903,6 +905,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -925,7 +931,7 @@
   <span class="md-ellipsis">
     
   
-    Part 3 - Build an App
+    Part 3 - WAN Watch
   
 
     
@@ -947,7 +953,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Part 3 - Build an App
+    Part 3 - WAN Watch
   
 
           </label>
@@ -962,14 +968,173 @@
   
   
     <li class="md-nav__item">
-      <a href="3-1-mission-control/" class="md-nav__link">
+      <a href="3-1-connect-wan-tools/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3.1 Build Mission Control
+    3.1 Connect WAN Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3-2-shape-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Shape and test the WAN agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3-3-schedule-watch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Schedule it and watch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 - Build an App
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 - Build an App
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part4/4-1-mission-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1 Build Mission Control
   
 
     
@@ -1250,16 +1415,17 @@
 
 
 
-<h1 id="part-3-build-an-app-335-to-350">Part 3: Build an App (3:35 to 3:50)</h1>
-<p><strong>The morning after.</strong> Your agent worked the night shift on its own. Now the day shift arrives and asks:
-<em>what happened, how fast, can we trust it, and can we see it again?</em> An agent answers in a report. An
-<strong>app</strong> answers on one screen that anyone can open.</p>
-<p>In Part 3 you build that app in Cloud Control Studio, not by writing code but from a <strong>design file</strong>: a
-Markdown document that says what the app is for, which data feeds each part of the screen, and what the
-buttons do. Studio turns it into a working app, tests it and runs it. The app puts your night and your
-PseudoCo Service Desk tickets on one timeline. Then you press <strong>Replay the night</strong>: play the night back at
-up to 8x with a slider to rewind, and run it again live to watch your own agent catch your attack, with a
-stopwatch.</p>
+<h1 id="part-3-wan-watch-a-second-agent-for-the-branch-link">Part 3: WAN Watch, a second agent for the branch link</h1>
+<p><strong>Incident 3: the branch is slow.</strong> Your security agent's night is over. Now the proctor switches the room
+to <strong>WAN Watch</strong>. Every seat starts sending bulk traffic from its own source IP over the SD-WAN link
+between the data center (SITE-106) and Branch-1. Each seat has a <strong>budget of 1 Mbps</strong> on that link, and
+each seat sends about 1.3 Mbps. A few minutes later a branch manager calls the service desk: <em>Webex calls at
+the branch keep freezing, uploads crawl</em>.</p>
+<p>You build a <strong>second agent</strong> with the same pattern as Part 2: watch scope first, evidence from Cisco
+telemetry (this time <strong>Cisco Secure Network Analytics</strong> flow data from the SD-WAN edges), one safe action on
+your own seat, and proof before it clears the alert. The action is <strong>QoS</strong>: your agent moves your seat's
+traffic into the SD-WAN <strong>Bulk</strong> class, which the edge polices, and then proves from a later window that you
+are back under budget.</p>
 <table>
 <thead>
 <tr>
@@ -1270,29 +1436,51 @@ stopwatch.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="3-1-mission-control/">3.1 Build Mission Control</a></td>
+<td><a href="3-1-connect-wan-tools/">3.1 Connect WAN Tools</a></td>
+<td>10</td>
+<td>WAN Tools configured with your seat token; your first WAN usage reading in Canvas</td>
+</tr>
+<tr>
+<td><a href="3-2-shape-test/">3.2 Shape and test the WAN agent</a></td>
+<td>20</td>
+<td>A second agent: description, three tests passed, Schedule unlocked</td>
+</tr>
+<tr>
+<td><a href="3-3-schedule-watch/">3.3 Schedule it and watch</a></td>
 <td>15</td>
-<td>An app built from a design file; the night played back and replayed live</td>
+<td>Your tile goes amber, red, <em>QoS applied</em> (striped), then green; the branch ticket resolved</td>
 </tr>
 </tbody>
 </table>
 <pre class="mermaid"><code>sequenceDiagram
   autonumber
-  participant Y as You
-  participant M as Mission Control app
-  participant C as Night Watch Console
-  participant A as Your agent (scheduled)
-  Y-&gt;&gt;M: open the app
-  M-&gt;&gt;C: get_my_timeline / get_my_tickets / get_my_group_board
-  C--&gt;&gt;M: what happened, how fast, my tickets, my group
-  Y-&gt;&gt;M: Replay the night: Playback at 2x-8x (no calls)
-  Y-&gt;&gt;M: Run it live again
-  M-&gt;&gt;C: replay_my_attack (reset my card, restart my attack)
-  A-&gt;&gt;A: next scheduled run: find, signal, stop, verify, clear
-  M-&gt;&gt;C: get_my_timeline + get_my_tickets every 10 s
-  C--&gt;&gt;M: red, ticket notes, striped, green
-  M--&gt;&gt;Y: "Your agent handled it in m:ss"</code></pre>
-<p>The app never stops an attack itself. It shows and it replays; your agent still does the work.</p>
+  participant A as Your WAN agent
+  participant W as WAN Tools
+  participant S as Secure Network Analytics
+  participant E as SD-WAN edge (SITE-106)
+  participant D as PseudoCo Service Desk
+  A-&gt;&gt;W: get_my_watch_scope
+  W--&gt;&gt;A: my seat, my source IP, budget 1.0 Mbps
+  A-&gt;&gt;W: get_my_wan_usage
+  W-&gt;&gt;S: flows from my source IP only (settled 5-minute window)
+  S--&gt;&gt;A: 1.3 Mbps, over budget
+  A-&gt;&gt;W: signal_issue
+  Note over W: your tile turns red on the room wall
+  A-&gt;&gt;W: apply_my_qos (my seat only)
+  W-&gt;&gt;E: my traffic marked Bulk (DSCP CS1), policed at the edge
+  Note over W: your tile shows QoS applied, verifying
+  A-&gt;&gt;D: work notes on the branch ticket, in progress
+  A-&gt;&gt;W: next run: get_my_wan_usage (window_after_qos true)
+  S--&gt;&gt;A: well under budget
+  A-&gt;&gt;W: clear_issue
+  A-&gt;&gt;D: resolve the ticket with the proving window</code></pre>
+<div class="admonition info">
+<p class="admonition-title">Why a second use case</p>
+<p>Part 2's agent found an attack in firewall events. This one finds a capacity problem in flow data, on a
+different network, with a different action. The <strong>method</strong> is the same: scope, evidence with its source,
+one bounded action on your own seat, proof, then clear. That is what lets one pattern cover many
+night-shift jobs.</p>
+</div>
 
 
 
@@ -1347,13 +1535,13 @@ stopwatch.</p>
         
         
           
-          <a href="3-1-mission-control/" class="md-footer__link md-footer__link--next" aria-label="Next: 3.1 Build Mission Control">
+          <a href="3-1-connect-wan-tools/" class="md-footer__link md-footer__link--next" aria-label="Next: 3.1 Connect WAN Tools">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                3.1 Build Mission Control
+                3.1 Connect WAN Tools
               </div>
             </div>
             <div class="md-footer__button md-icon">

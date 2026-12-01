@@ -368,6 +368,8 @@
       
         
       
+        
+      
     
     
     
@@ -531,10 +533,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#agenda-4-hours" class="md-nav__link">
+  <a href="#agenda" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agenda (4 hours)
+        Agenda
       
     </span>
   </a>
@@ -1003,6 +1005,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1025,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-    Part 3 - Build an App
+    Part 3 - WAN Watch
   
 
     
@@ -1047,7 +1053,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Part 3 - Build an App
+    Part 3 - WAN Watch
   
 
           </label>
@@ -1062,14 +1068,173 @@
   
   
     <li class="md-nav__item">
-      <a href="../part3/3-1-mission-control/" class="md-nav__link">
+      <a href="../part3/3-1-connect-wan-tools/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3.1 Build Mission Control
+    3.1 Connect WAN Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3/3-2-shape-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Shape and test the WAN agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3/3-3-schedule-watch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Schedule it and watch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 - Build an App
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 - Build an App
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part4/4-1-mission-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1 Build Mission Control
   
 
     
@@ -1351,10 +1516,10 @@
 
 
 <h1 id="build-a-network-agent-in-cisco-cloud-control-that-troubleshoots-anything-while-you-sleep">Build a Network Agent in Cisco Cloud Control That Troubleshoots Anything While You Sleep</h1>
-<p><strong>LTROPS-2623</strong> · Cisco Live EMEA 2027 · 4-hour instructor-led lab · 30 seats</p>
+<p><strong>LTROPS-2623</strong> · Cisco Live EMEA 2027 · instructor-led lab · 30 seats</p>
 <p>You are the night-shift engineer at <strong>PseudoCo</strong>, and you would like to sleep tonight. Your table
 looks after one PseudoCo service: the Employee Intranet, the directory servers, the partner portal and so on.
-Its column on the room wall is headed with that service. In the next four hours you teach Cisco Cloud Control
+Its column on the room wall is headed with that service. In this session you teach Cisco Cloud Control
 to do your night shift. It has to find what is hurting the business across every Cisco domain, add the
 business context only you know, decide how bad it is, wake you only when it matters, take one safe
 action you approve, and keep the service desk ticket up to date so the day shift can trust it.</p>
@@ -1365,6 +1530,7 @@ action you approve, and keep the service desk ticket up to date so the day shift
 <th></th>
 <th>Incident 1: a change breaks the branch</th>
 <th>Incident 2: something hits your service</th>
+<th>Incident 3: the branch is slow</th>
 </tr>
 </thead>
 <tbody>
@@ -1372,48 +1538,59 @@ action you approve, and keep the service desk ticket up to date so the day shift
 <td>When</td>
 <td>Part 1, AI Canvas</td>
 <td>Part 2, Lights Out</td>
+<td>Part 3, WAN Watch</td>
 </tr>
 <tr>
 <td>Who</td>
 <td>The whole room, one shared fault</td>
 <td>Every seat its own, at the same time</td>
+<td>Every seat its own, one group at a time</td>
 </tr>
 <tr>
 <td>Who drives</td>
 <td><strong>You</strong>: you troubleshoot in Canvas and refine the prompt</td>
 <td><strong>Your agent</strong>: you are "asleep" while it finds, stops and clears the attack</td>
+<td><strong>Your second agent</strong>: it finds your seat over budget, applies QoS and proves it</td>
 </tr>
 <tr>
 <td>What it really is</td>
 <td>A port change on a branch switch (users get no IP address)</td>
 <td>Hostile traffic against your table's service</td>
+<td>Your seat's bulk traffic over its 1 Mbps budget on the branch SD-WAN link</td>
 </tr>
 <tr>
 <td>The ticket</td>
 <td>A user calls the service desk; <strong>you</strong> write the root cause into their ticket</td>
 <td>A user calls, or your agent finds it first; <strong>your agent</strong> writes the root cause into the ticket and resolves it</td>
+<td>The branch manager calls about frozen Webex calls; <strong>your WAN agent</strong> works and resolves the ticket</td>
 </tr>
 </tbody>
 </table>
-<p>The two incidents have nothing in common, on purpose. In Part 1 you do not write a "Leaf1 prompt".
+<p>The incidents have nothing in common, on purpose. In Part 1 you do not write a "Leaf1 prompt".
 You write a <strong>general triage method</strong>: look across every Cisco domain, check what changed, add the
 business context, then report in a fixed format. In 1.4 you save that method, and in Part 2 it becomes your agent's instructions.
 At Lights Out nobody tells your agent that tonight's problem is an attack. The same method that
 found a bad switch change has to find it on its own. That is what <em>troubleshoots anything</em> means.</p>
-<p>The lab follows three steps:</p>
+<p>The lab follows five steps:</p>
 <ol>
 <li><strong>Test a multi-domain troubleshooting prompt in AI Canvas</strong> on incident 1.</li>
 <li><strong>Save it as a general triage method</strong>, together with the answer that proves it works.</li>
 <li><strong>Build an agent in Cloud Control Studio</strong> from that method, with a custom workflow of your own:
    an integration that brings in non-Cisco information and lights up your seat on the room wall. Then
    let it handle incident 2 while you sleep.</li>
+<li><strong>Reuse the pattern on a different problem</strong>: a second agent that watches your seat's traffic on the
+   branch SD-WAN link (incident 3), applies QoS to your own seat and proves the fix from flow data.</li>
+<li><strong>Build an app</strong> from a design file, so the day shift can see and replay what your agent did.</li>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">What you leave with</p>
-<p>A working Studio agent, a Canvas prompt you trust, an integration pattern (MCP or REST) you can
+<p>Two working Studio agents, a Canvas prompt you trust, an integration pattern (MCP or REST) you can
 point at any system your business depends on, and the take-home kit to rebuild it.</p>
 </div>
 <h2 id="how-the-lab-is-built">How the lab is built</h2>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../img/00-lab-topology.png" data-desc-position="bottom"><img alt="00-lab-topology" loading="lazy" src="../img/00-lab-topology.png"></a></p>
+<p><em>The POD-45 lab network. Branch-1 is the campus (Site 105) with its Meraki Cloud Fabric and the Main, Prod and IoT VRFs. The data center holds Splunk, Secure Network Analytics, ISE, Catalyst Center and the Secure Firewall (HQ-FTD). Site 106 is the data center edge your WAN Watch traffic leaves from in Part 3. SD-WAN tunnels join the sites, and Secure Access tunnels connect them to Cisco Cloud Control, where you use AI Canvas and Studio.</em></p>
+<p>The diagram below shows how the lab's tools connect to that network.</p>
 <pre class="mermaid"><code>flowchart TB
   subgraph CC["Cisco Cloud Control (USC-Engineering tenant)"]
     Canvas["AI Canvas&lt;br/&gt;multi-domain troubleshooting"]
@@ -1429,6 +1606,8 @@ point at any system your business depends on, and the take-home kit to rebuild i
     FTD["Secure Firewall (hqftdv)&lt;br/&gt;IPS, connection, file events"]
     Splunk["Splunk"]
     Gen["Traffic generator&lt;br/&gt;30 lanes, one per seat"]
+    SNA["Secure Network Analytics&lt;br/&gt;flows from the SD-WAN edges"]
+    Edge["SD-WAN edges&lt;br/&gt;SITE-106 to Branch-1"]
   end
   Canvas -- "Cisco integrations" --&gt; Meraki
   Canvas -- "Lab Tools Production (OpenAPI)" --&gt; Broker
@@ -1441,7 +1620,11 @@ point at any system your business depends on, and the take-home kit to rebuild i
   FTD --&gt; Splunk
   Gen -- "attack lane" --&gt; FTD
   Broker -- "stop_my_lane" --&gt; Gen
-  Broker -- "signal / clear" --&gt; Wall["Room wall&lt;br/&gt;(your seat tile)"]</code></pre>
+  Broker -- "signal / clear" --&gt; Wall["Room wall&lt;br/&gt;(your seat tile)"]
+  Studio -- "WAN Tools (OpenAPI, Part 3)" --&gt; Broker
+  Gen -- "WAN bulk traffic" --&gt; Edge --&gt; SNA
+  Broker -- "WAN usage, your source IP only" --&gt; SNA
+  Broker -- "apply_my_qos" --&gt; Gen</code></pre>
 <ul>
 <li><strong>AI Canvas</strong> does the Cisco multi-domain work with its built-in integrations (Meraki, Secure
   Firewall, Secure Access, Catalyst Center, Intersight, Nexus Dashboard).</li>
@@ -1457,12 +1640,15 @@ point at any system your business depends on, and the take-home kit to rebuild i
   its evidence: outside context no Cisco product has.</li>
 <li><strong>My Lab Tools</strong> is <strong>your</strong> integration, built in 2.3 (REST or MCP) with your own rules. Your agent
   switches to it to raise and clear its alert: your own workflow.</li>
+<li><strong>WAN Tools</strong> (Part 3) is a third tenant integration for your second agent: your seat's WAN usage from
+  Secure Network Analytics, the branch link as a whole, and one action, <code>apply_my_qos</code>, which moves only your
+  seat's traffic into the SD-WAN Bulk class.</li>
 <li><strong>Lanes:</strong> in Part 2 the traffic generator sends one stream of simulated attack traffic per seat, called
   a <em>lane</em>. Each lane comes from that seat's own source IP and goes through the firewall to the service its table protects.</li>
 <li><strong>Your seat token</strong> is the key. Everyone uses the same URLs; the token decides which seat, which
   lane and which light you can see and touch. You can never act on another seat.</li>
 </ul>
-<h2 id="agenda-4-hours">Agenda (4 hours)</h2>
+<h2 id="agenda">Agenda</h2>
 <table>
 <thead>
 <tr>
@@ -1553,13 +1739,41 @@ point at any system your business depends on, and the take-home kit to rebuild i
 </tr>
 <tr>
 <td>3:40</td>
-<td>15</td>
+<td>5</td>
+<td>-</td>
+<td>The proctor switches the room to WAN Watch</td>
+<td>The wall shows the branch link; group 1's WAN traffic starts</td>
+</tr>
+<tr>
+<td>3:45</td>
+<td>10</td>
 <td>4</td>
-<td><a href="../part3/3-1-mission-control/">3.1 Build Mission Control</a></td>
-<td>An app built from a design file; the night played back and replayed live</td>
+<td><a href="../part3/3-1-connect-wan-tools/">3.1 Connect WAN Tools</a></td>
+<td>WAN Tools configured; your first WAN usage reading</td>
 </tr>
 <tr>
 <td>3:55</td>
+<td>20</td>
+<td>4</td>
+<td><a href="../part3/3-2-shape-test/">3.2 Shape and test the WAN agent</a></td>
+<td>A second agent, three tests passed, Schedule unlocked</td>
+</tr>
+<tr>
+<td>4:15</td>
+<td>15</td>
+<td>4</td>
+<td><a href="../part3/3-3-schedule-watch/">3.3 Schedule it and watch</a></td>
+<td>Amber, red, QoS applied, green; branch ticket resolved</td>
+</tr>
+<tr>
+<td>4:30</td>
+<td>15</td>
+<td>5</td>
+<td><a href="../part4/4-1-mission-control/">4.1 Build Mission Control</a></td>
+<td>An app built from a design file; the night played back and replayed live</td>
+</tr>
+<tr>
+<td>4:45</td>
 <td>5</td>
 <td>-</td>
 <td><a href="../conclusion/">Conclusion</a></td>

@@ -366,6 +366,8 @@
       
         
       
+        
+      
     
     
     
@@ -896,6 +898,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -918,7 +924,7 @@
   <span class="md-ellipsis">
     
   
-    Part 3 - Build an App
+    Part 3 - WAN Watch
   
 
     
@@ -940,7 +946,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Part 3 - Build an App
+    Part 3 - WAN Watch
   
 
           </label>
@@ -955,14 +961,173 @@
   
   
     <li class="md-nav__item">
-      <a href="../../part3/3-1-mission-control/" class="md-nav__link">
+      <a href="../../part3/3-1-connect-wan-tools/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3.1 Build Mission Control
+    3.1 Connect WAN Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part3/3-2-shape-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2 Shape and test the WAN agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part3/3-3-schedule-watch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3 Schedule it and watch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 - Build an App
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 - Build an App
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part4/4-1-mission-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1 Build Mission Control
   
 
     
@@ -1205,6 +1370,17 @@
     <span class="md-ellipsis">
       
         PseudoCo Service Desk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wan-tools-part-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WAN Tools (Part 3)
       
     </span>
   </a>
@@ -1496,6 +1672,71 @@ comments, <code>close_code</code>, <code>close_notes</code>.</p>
 Severity shortcut: critical = P1, major = P2, minor = P3. Writes are limited to 20 a minute per seat.</p>
 <p><strong>My tickets</strong> (<strong>Log in to Service Desk</strong> on your seat card) shows your queue live and lets you, as the
 caller, <strong>Confirm and close</strong> or <strong>Reopen</strong> a resolved ticket.</p>
+<h2 id="wan-tools-part-3">WAN Tools (Part 3)</h2>
+<p>A third tenant integration (<strong>WAN Tools</strong>, server <code>/wan</code>, spec <code>/openapi-wantools.json</code>), with the same seat token.
+It acts on your <strong>WAN</strong> tile, not your Night Watch tile.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>REST</th>
+<th>Does</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_my_watch_scope</code></td>
+<td><code>GET /wan/v1/lane</code></td>
+<td>Your seat, watch source IP, and <code>wan</code>: path, <code>budget_mbps</code> (1.0), <code>class_when_marked</code>, <code>traffic_running</code>, <code>marked</code></td>
+<td>Call first</td>
+</tr>
+<tr>
+<td><code>get_my_wan_usage</code></td>
+<td><code>GET /wan/v1/wan/usage</code></td>
+<td>Your source's Mbps in a settled 5-minute window (the 5 minutes that ended 3 minutes ago), with <code>over_budget</code>, <code>previous_window_mbps</code>, <code>window_partial</code>, <code>marked</code>, <code>qos_applied_at</code>, <code>since_qos_minutes</code>, <code>window_after_qos</code>, <code>source</code></td>
+<td>The decision. <code>window_partial</code> is never proof; after QoS, only a window with <code>window_after_qos: true</code> proves the fix</td>
+</tr>
+<tr>
+<td><code>get_room_wan</code></td>
+<td><code>GET /wan/v1/wan/room</code></td>
+<td>The whole branch link: seats sending, seats marked, total Mbps</td>
+<td>Context only</td>
+</tr>
+<tr>
+<td><code>signal_issue</code></td>
+<td><code>POST /wan/v1/signal</code> <code>{"severity", "summary"}</code></td>
+<td>Your WAN alert on the wall</td>
+<td></td>
+</tr>
+<tr>
+<td><code>get_light_status</code></td>
+<td><code>GET /wan/v1/status</code></td>
+<td>Is your WAN alert open?</td>
+<td>Check before <code>clear_issue</code></td>
+</tr>
+<tr>
+<td><code>apply_my_qos</code></td>
+<td><code>POST /wan/v1/wan/qos</code></td>
+<td>Moves your seat's traffic into the SD-WAN Bulk class (DSCP CS1), which the data center edge polices</td>
+<td>Your seat only. 409 if your traffic is not running</td>
+</tr>
+<tr>
+<td><code>clear_issue</code></td>
+<td><code>POST /wan/v1/clear</code></td>
+<td>Your WAN alert off</td>
+<td>Only after a settled window proves you are under budget</td>
+</tr>
+<tr>
+<td><code>get_business_services</code>, <code>get_recent_changes</code>, <code>get_oncall</code>, <code>get_saas_status</code></td>
+<td><code>GET /wan/v1/context/...</code></td>
+<td>The same business context as Lab Tools Production</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The guide's <strong>Restart my WAN test</strong> button (<code>POST /v1/wan/restart</code>, 3.2) is not a WAN Tools operation, so no agent
+can call it.</p>
 <h2 id="weather-open-meteo-weather-forecast">Weather: Open-Meteo Weather Forecast</h2>
 <p>A public tenant integration with no credential (data CC BY 4.0, <a href="https://open-meteo.com">open-meteo.com</a>).
 <code>getWeatherForecast</code> takes <code>latitude</code> and <code>longitude</code> (from <code>get_my_watch_scope</code> → <code>location</code>), plus
