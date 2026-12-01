@@ -86,6 +86,7 @@ Pick **one**. If you have never written code, take Path A.
         | Field | Value |
         | --- | --- |
         | Display name | `My Lab Tools - REST` |
+        | Product key | `my-lab-tools-rest-<your seat key>` |
         | Authentication | API key / bearer token |
         | API key / token | <span class="sc-tokenbtn"></span> |
 
@@ -93,7 +94,12 @@ Pick **one**. If you have never written code, take Path A.
 
         ![23c-rest-configure](../img/23c-rest-configure.png){ loading=lazy }
 
-        *(1) Personal connector: only you can use it, (2) Display name: change Lab Actions to `My Lab Tools - REST`, (3) you are on the Configure step. Scroll down for the token field.*
+        *(1) Display name: change Lab Actions to `My Lab Tools - REST`, (2) Product key with your seat key, (3) you are on the Configure step. Above it, a Personal connector note: only you can use it. Scroll down for the token field.*
+
+        !!! warning "Change the Product key too"
+            Studio derives the product key from the display name, and a product key must be unique in the tenant.
+            Keep the default and only the first seat in the room can save (*This Product key is already in use by
+            another connector in this tenant*). Use the value in the table.
 
     5. **Configure, part 2: tell the agent how to use it.** This is the point of Path A. The spec says
        *what* each operation does. **API usage guidance** says *when* your agent should use it, what to

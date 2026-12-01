@@ -19,12 +19,14 @@ POD-45 is a fully built PseudoCo network. You do not configure anything in this 
 
 ## Open the three places you will work
 
-1. **AI Canvas**: on the Cloud Control home page, select **Canvas** (top left), then **+ New**.
-   You get a new board with a chat panel. Leave it open.
+1. **AI Canvas**: select **Home** in the Cloud Control header. Home is AI Canvas: a chat box (**Ask
+   anything**) and a left rail with **Threads**, **Scheduled tasks**, **Actions** and **Integrations**. Open
+   **Threads**, then **New thread**. Each conversation is a thread, and the **Canvas** button at the top
+   right of a thread opens its board beside the chat. Leave the thread open.
 
     ![01-canvas-boards](../img/01-canvas-boards.png){ loading=lazy }
 
-    *(1) Canvas, (2) Integrations, (3) + New creates a board. Board names and owners are blurred in this guide.*
+    *(1) Home is AI Canvas, (2) Threads: your conversations and New thread, (3) Integrations, (4) Ask anything starts a thread too, (5) the organization picker. Your name and thread titles are blurred in this guide.*
 
 2. **Studio**: open the app launcher (the grid icon), then **Studio**. You will see three builders:
    **Agent**, **App** and **Integrations**. You connect Lab Tools Production here in a moment, and build an Agent in Part 2.
@@ -33,7 +35,7 @@ POD-45 is a fully built PseudoCo network. You do not configure anything in this 
 
     *Studio: (1) Agent builder, (2) add an Integration, (3) Manage lists what you have built.*
 
-3. **Canvas integrations**: go back to **Canvas**, then select **Integrations** above the board list.
+3. **Canvas integrations**: select **Integrations** (the plug icon) in the Home left rail.
 
 ## Connect Lab Tools to your seat
 
@@ -47,7 +49,8 @@ person adds their own credential, which stays private.
 
     *(1) Manage, (2) Integrations.*
 
-2. Under **Custom integrations: Tenant**, find **Lab Tools Production** and select **Configure**.
+2. Scroll past **Marketplace Integrations** to **Custom integrations: Tenant**, find **Lab Tools Production**
+   and select **Configure**.
 
     ![02c-studio-lab-tools-tenant](../img/02c-studio-lab-tools-tenant.png){ loading=lazy }
 
@@ -69,22 +72,25 @@ person adds their own credential, which stays private.
 
 Then check Canvas can use it:
 
-1. Go back to **Canvas → Integrations**. **Default Integrations** lists the Cisco integrations Canvas
-   already uses (Cisco Meraki, Cisco Firewall Manager, Cisco Secure Access and others). Leave them all on.
+1. Go back to **Home → Integrations**. One list holds the Cisco integrations Canvas already uses (chip
+   **Cisco**: Cisco Meraki, Cisco Firewall Manager, Cisco Secure Access and others) and your organization's
+   own (chip **Custom**). Leave every switch on.
 
     ![02-canvas-integrations-default](../img/02-canvas-integrations-default.png){ loading=lazy }
 
-    *(1) Default Integrations: (2) the Cisco integrations Canvas uses for multi-domain troubleshooting. Leave them ticked.*
+    *(1) Integrations in the left rail, (2) the Cisco integrations Canvas uses for multi-domain troubleshooting, (3) their switches: leave them on, (4) the list view shows each integration's status.*
 
-2. Select **Custom Integrations**. **Lab Tools Production** shows **Your credential: Saved** (you added it
-   in Studio) and **Enabled for me** ticked. There is nothing to change here.
+2. Set the filter to **Custom** and switch to the list view (top right). **Lab Tools Production** (chip **Custom**) shows **Catalog ready**,
+   **Your credential: Saved** (you added it in Studio) and **Enabled for me** on. There is nothing to change
+   here.
 
     ![04-canvas-lab-tools-production](../img/04-canvas-lab-tools-production.png){ loading=lazy }
 
-    *(1) Custom Integrations, (2) Lab Tools Production, (3) Your credential: Saved, (4) Enabled for me.*
+    *(1) Lab Tools Production, a Custom integration, (2) Catalog ready, (3) Your credential: Saved, (4) Enabled for me.*
 
 !!! note "Only use Lab Tools Production"
-    If Custom Integrations also lists an older **Lab Tools**, leave it alone. This lab uses **Lab Tools Production** only.
+    If the list also shows an older **Lab Tools**, or a custom integration marked **Incomplete setup**, leave it
+    alone. This lab uses **Lab Tools Production** only.
 
 ## Connect the Service Desk to your seat
 
@@ -101,11 +107,11 @@ ones when they find an issue first.
 
     *(1) Custom integrations: Tenant, (2) PseudoCo Service Desk, (3) Configured after you save your token, (4) Open-Meteo Weather Forecast: a public weather API with no credential, already Configured. Your agent uses it in 2.4.*
 
-3. In **Canvas → Integrations → Custom Integrations**, check the **PseudoCo Service Desk** row.
+3. In **Home → Integrations** (filter **Custom**, list view), check the **PseudoCo Service Desk** row.
 
     ![04c-canvas-servicedesk](../img/04c-canvas-servicedesk.png){ loading=lazy }
 
-    *(1) PseudoCo Service Desk, (2) Your credential: Saved (from Studio), (3) Enabled for me, (4) Open-Meteo needs no credential. Other rows (an older Lab Tools, My Lab Tools) may show Unavailable: leave them.*
+    *(1) PseudoCo Service Desk, (2) Your credential: Saved (from Studio), (3) Enabled for me, (4) Open-Meteo needs no credential. Other custom rows may show Incomplete setup: leave them.*
 
 4. Open your queue: <span class="sc-ticketsbtn"></span>. It opens in a new tab and stays live, so keep it open.
    It may already show a ticket from Branch-1. Leave it for now: you work it in 1.3.
@@ -175,7 +181,7 @@ your agent has Lab Tools Production, PseudoCo Service Desk and the Cisco servers
 
 ## Checkpoint
 
-In your Canvas board, ask:
+In your Canvas thread, ask:
 
 ```text
 Using Lab Tools Production, call get_my_watch_scope and get_light_status. Then using PseudoCo Service

@@ -28,7 +28,7 @@ Cisco data told you *what* changed. Lab Tools adds what only PseudoCo knows:
     exactly what you do next. In 1.4 you strip tonight's details out of it and save it as a general
     triage method. In Part 2 that method becomes your agent's instructions, so a run needs no prompt at all.
 
-Paste this into your Canvas board. Keep the bracketed parts or adapt them.
+Paste this into your Canvas thread. Keep the bracketed parts or adapt them.
 
 ```text
 Symptom: [wired users on the USC-Engineering Cloud Fabric Leaf1 access ports get link but no IP
@@ -90,7 +90,7 @@ your queue: <span class="sc-ticketsbtn"></span>. It is vague, the way users writ
 loads". You already know the cause. Now write it into the ticket the way a good engineer would, with
 the technical detail for the team and a plain answer for the caller.
 
-In the **same** board, ask:
+In the **same** thread, ask:
 
 ```text
 Using PseudoCo Service Desk, find my newest open ticket about Branch-1 and read it. Then:
@@ -124,7 +124,7 @@ business impact (payments at a critical service), (3) caused by the Leaf1 change
 
 ## Quick second test: the red herring
 
-Start a **new** board and ask:
+Start a **new** thread (**Threads → New thread**) and ask:
 
 ```text
 Users say Salesforce is slow this morning. Is it the network? Use Lab Tools Production and any Cisco data

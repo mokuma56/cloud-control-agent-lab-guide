@@ -57,7 +57,7 @@ stops traffic from *your* source IP and nothing else, and only after you approve
 
     ![01-canvas-boards](img/01-canvas-boards.png){ loading=lazy }
 
-    *Cloud Control: (4) the organization picker must show USC-Engineering. (1) Canvas, (2) Integrations and (3) + New are used in 1.1.*
+    *Cloud Control Home: (5) the organization picker must show USC-Engineering. (1) Home, (2) Threads and (3) Integrations are used in 1.1.*
 
 3. Keep this guide open in a second window or on your second screen.
 

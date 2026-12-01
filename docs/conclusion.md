@@ -51,7 +51,7 @@ Two or three tables share their card with the room in one minute each.
 - **Take-home kit:** the Lab Kit (broker, MCP server starter and solution, OpenAPI specs, prompts, night
   shift triage skill, the Mission Control design file, tests). Everything is Python standard library; no
   packages to install.
-- **Your work in the tenant:** your Canvas boards, Studio agent, app and integrations stay until the
+- **Your work in the tenant:** your Canvas threads, Studio agent, app and integrations stay until the
   proctors reset the tenant after the session. Copy your prompts, manifest text and design file if you
   want them.
 - **More to try:** the [Appendix](appendix/challenges.md) lists every challenge scenario in this lab.

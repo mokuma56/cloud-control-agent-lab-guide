@@ -26,7 +26,7 @@ cleared at the same time.
 
 === "Option B: On demand from Canvas"
 
-    Send the prompt from 2.4 Option B in your Canvas board, then take your hands off while Canvas works.
+    Send the prompt from 2.4 Option B in your Canvas thread, then take your hands off while Canvas works.
 
 Watch your tile on the room wall:
 
@@ -65,11 +65,11 @@ tiles change at their own times.
 
     ![26c-run-detail](../img/26c-run-detail.png){ loading=lazy }
 
-    *A real scheduled run for seat T1-A, nobody at the keyboard: (1) started by the schedule, (2) STATUS: RESOLVED, (3) what it found and what it did: lane stopped, source quiet, alert cleared. Scroll down for EVIDENCE: signal_issue, stop_my_lane, since_stop 0/0/0 and clear_issue, like Test 4 in 2.4.*
+    *A real scheduled run for seat T6-B, nobody at the keyboard: (1) started by the schedule, (2) STATUS: Resolved, (3) what it found and what it did: incident opened, alert raised, source stopped, quiet confirmed, alert cleared, ticket resolved. Scroll down for EVIDENCE: signal_issue, stop_my_lane, since_stop 0/0/0 and clear_issue, like Test 4 in 2.4.*
 
 === "Option B: On demand from Canvas"
 
-    Read Canvas's answer in your board, then go on to steps 3 and 4.
+    Read Canvas's answer in your thread, then go on to steps 3 and 4.
 
 A good report looks like this (this one is from a web attack seat; yours names your own seat's activity):
 

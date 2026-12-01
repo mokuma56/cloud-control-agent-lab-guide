@@ -4,16 +4,23 @@
 
 - Studio → **Manage → Integrations**: does **Lab Tools Production** (Tenant) show **Configured**? If it
   shows **Configure**, select it and paste your seat token.
-- Canvas → **Integrations → Custom Integrations**: does **Lab Tools Production** show **Your credential:
-  Saved** and **Enabled for me** ticked?
-- Start a **new** board after adding the credential; an open board may not pick it up.
+- **Home → Integrations** (list view): does **Lab Tools Production** show **Your credential: Saved** and
+  **Enabled for me** on?
+- Start a **new** thread after adding the credential; an open thread may not pick it up.
 - Name it in your prompt: "Using **Lab Tools Production**, …". If Canvas also lists an older **Lab Tools**,
   it may try that one first and be refused; that is harmless.
+
+## An integration shows "Incomplete setup" in Home → Integrations
+
+Expected for **My Lab Tools - REST** and other integrations you built in Studio for your agent: the list
+says "API files not configured in Canvas" because Canvas does not use them. Leave them on; your agent still
+does. Only **Lab Tools Production**, **PseudoCo Service Desk** and (in Part 3) **WAN Tools** need
+**Catalog ready** and **Your credential: Saved**.
 
 ## Canvas looks at Hyperfabric (USC-HF-LEAF1/2) instead of the Meraki Cloud Fabric
 
 Canvas did not get the PseudoCo environment reference, which comes with Lab Tools Production. Check that
-it is **Enabled for me** with your credential saved (above), start a **new** board, and ask again. You can
+it is **Enabled for me** with your credential saved (above), start a **new** thread, and ask again. You can
 also say it outright: "the Meraki Cloud Fabric, org USC-Engineering, network SITE-105".
 
 ## "missing or invalid bearer token" (401)
@@ -70,7 +77,7 @@ Events reach Splunk a minute or two late. Wait two minutes and check again with 
 ## Canvas shows "There is an issue connecting to this canvas"
 
 The chat reconnects by itself. If the answer seems to disappear, reload the page; finished answers
-are kept on the board.
+are kept in the thread.
 
 ## A caution sign next to my agent ("stale skills")
 
@@ -92,8 +99,7 @@ on purpose.
 ## Canvas or my agent cannot see PseudoCo Service Desk
 
 Check **Studio → Manage → Integrations → PseudoCo Service Desk** shows **Configured**, and in
-**Canvas → Integrations → Custom Integrations** that it shows **Your credential: Saved** and **Enabled for
-me**. In the agent, ask Studio to "add my integration PseudoCo Service Desk", then rerun a test.
+**Home → Integrations** (list view) that it shows **Your credential: Saved** and **Enabled for me**. In the agent, ask Studio to "add my integration PseudoCo Service Desk", then rerun a test.
 
 ## The agent answers "duplicate: true" when it opens a ticket
 
@@ -119,6 +125,27 @@ The app shows only the night since your attack last started. Restarting your lan
 night. Make sure your lane is running, then trigger your agent (**Test** in Studio, or its next scheduled
 slot). When your card turns **Resolved**, the timeline, response times, tickets and **Replay the night**
 fill in. Tickets stay in your queue either way: the **Tickets** panel still lists them.
+
+## "This Product key is already in use by another connector in this tenant"
+
+Another seat already saved an integration with that key. Select **Back** to **Configure**, set **Product key** to
+the per-seat value in the guide's table (for example `night-watch-console-t1-a`), then **Save draft**. The token you
+pasted is kept.
+
+## Studio says "Schedule status unavailable" after Schedule
+
+The schedule usually saved anyway. Select **Retry** in the notice: the badge shows **Scheduled** and the Schedule
+card shows your run time. If it still says unavailable, reload the page.
+
+## "Run it live again" says the room is in WAN Watch (409)
+
+The proctor has not switched the room back to Night Watch yet (start of Part 4). Your Night Watch night is safe;
+wait for the switch and select **Run it live again** once more.
+
+## Mission Control's WAN Watch panel is empty
+
+The panel shows your seat's WAN Watch night from the lab server's record. It is empty if your seat never ran WAN
+traffic, or after a proctor reset or a lab server restart (both clear it). The Night Watch panels are not affected.
 
 ## My WAN tile stays striped (QoS applied) after my second run
 

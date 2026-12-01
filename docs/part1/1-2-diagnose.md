@@ -10,7 +10,7 @@
 
 ## Climb the prompt ladder
 
-Work in your Canvas board. Send one prompt at a time and read the answer before the next. Canvas
+Work in your Canvas thread. Send one prompt at a time and read the answer before the next. Canvas
 shows its plan and the commands it runs; open them to see which Cisco integration it used.
 
 !!! tip "Use the rungs as written"
@@ -62,7 +62,7 @@ shows its plan and the commands it runs; open them to see which Cisco integratio
 
     ![04b-fault-cause](../img/04b-fault-cause.png){ loading=lazy }
 
-    *A good rung 3 answer: (1) the CAUSE ties the Leaf1 port change to a time, (2) the Meraki change log shows VLAN 1 changed to 999 on the affected ports (this screenshot is from an earlier run that also moved port 4; today it is ports 1 and 3).*
+    *A good rung 3 answer: (1) the root cause ties the Leaf1 port change to a time, (2) the Meraki change log shows ports 1 and 3 changed from VLAN 1 to 999.*
 
     ![06-fault-nextstep](../img/06-fault-nextstep.png){ loading=lazy }
 

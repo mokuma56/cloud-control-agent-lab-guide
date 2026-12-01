@@ -229,6 +229,7 @@ button.ok{background:#2e8540;color:#fff}a.sd{display:inline-block;font:600 13px 
       ["[the service I protect]", c.protects],
       ["[Directory Services Night Watch]", c.agent_name],
       ["[PseudoCo's core directory services (AD-1)]", c.protects],
+      ["<your seat key>", (c.seat || "").toLowerCase()],   // product keys are unique per tenant and lowercase
       ["<your seat>", c.seat],
       ["T3-C test", c.seat + " test"],
       ["<your Lab Tools MCP URL>", c.mcp_url],

@@ -5,9 +5,11 @@
     slider to rewind and jump ahead, then run it again live and watch your agent handle it, with a stopwatch.
 
 !!! note "Back to Night Watch"
-    Mission Control replays your **Night Watch** night (Part 2). At the start of Part 4 the proctor stops the WAN
-    traffic and switches the room wall back to Night Watch, so your tile shows Lights Out as it ended. Your
-    Night Watch agent is the one that handles the live replay, so it must still be in Studio.
+    Mission Control replays your **Night Watch** night (Part 2) and shows your **WAN Watch** night (Part 3) in
+    its own panel. At the start of Part 4 the proctor stops the WAN traffic and switches the room wall back to
+    Night Watch, so your tile shows Lights Out as it ended; your WAN Watch record is kept. Your Night Watch agent
+    is the one that handles the live replay, so it must still be in Studio. **Run it live again** waits for the
+    switch: before it, the app says the room is still in WAN Watch.
 
 Your agent works at night. In the morning, the day shift wants to know three things: *what happened,
 can I trust what the agent did, and what does it mean for the business?* An agent answers in a report. An
@@ -36,29 +38,45 @@ same way as Path A in 2.3 (if you took Path B, this is your first REST integrati
 
     </div>
 
-2. **Review API**: 8 operations. Four are for the core app: `get_my_timeline`, `get_my_group_board`,
-   `get_my_tickets` (your PseudoCo Service Desk queue, read-only) and `replay_my_attack`. The other four are
+2. **Review API**: 10 operations. Four are for the core app: `get_my_timeline`, `get_my_group_board`,
+   `get_my_tickets` (your PseudoCo Service Desk queue, read-only) and `replay_my_attack`. Four more are
    read-only too: `get_my_security_events`, `get_business_services`, `get_oncall` and `get_recent_changes`,
-   for sections B and C.
-3. **Configure**: Display name `Night Watch Console`, Bearer token <span class="sc-tokenbtn"></span>.
+   for sections B and C. The last two, `get_my_wan_timeline` and `get_room_wan`, read your WAN Watch night
+   for section E.
+3. **Configure**:
+
+    <div class="sc-copytable" markdown>
+
+    | Field | Value |
+    | --- | --- |
+    | Display name | `Night Watch Console` |
+    | Product key | `night-watch-console-<your seat key>` |
+    | Bearer token | <span class="sc-tokenbtn"></span> |
+
+    </div>
+
+    The product key must be unique in the tenant: with the default (`night-watch-console`) only the first seat
+    can save, and everyone else gets *This Product key is already in use*.
 4. **Review and save → Save draft**, then click **Manage** in the pop-up.
 
 !!! info "Why a separate integration"
     Your agent must never restart its own attack, so `replay_my_attack` lives only here, where only the app
     can use it. The four read-only operations are the same data your agent reads through Lab Tools Production,
     served on the standard HTTPS port: Studio apps reach APIs on port 443 only. The app never gets
-    `stop_my_lane` or `signal_issue`: containment and alerts stay with your agent (Lab Tools Production and
-    your own My Lab Tools).
+    `stop_my_lane`, `signal_issue` or `apply_my_qos`: containment, alerts and QoS stay with your agents (Lab
+    Tools Production, your own My Lab Tools, and WAN Tools). The WAN Watch panel reads the lab server's own
+    record and the readings your agent got, so the app adds no load on Secure Network Analytics.
 
 ## 2. Download the design file
 
 [Download NightWatch_Mission_Control.md](../app/NightWatch_Mission_Control.txt){ download="NightWatch_Mission_Control.md" .md-button }
 
 It is plain Markdown: what the app is for, the rules it must follow, the **data contract** (the exact
-fields each operation returns, so Studio does not have to guess), and four sections. Studio builds
+fields each operation returns, so Studio does not have to guess), and five sections. Studio builds
 **A** (your night: status, response times, a timeline that merges your attack with your Service Desk
 tickets, your tickets, your group, and the **Replay the night** player), **B** (the evidence your agent
-saw) and **C** (business impact) in one go. **D** is an add-on you can ask for afterwards. A
+saw), **C** (business impact) and **E** (your WAN Watch night) in one go. **D** is an add-on you can ask for
+afterwards. A
 design file is how you make an app **repeatable**: the next person gets the same app from the same file.
 
 ## 3. Build the app from the file
@@ -70,7 +88,7 @@ design file is how you make an app **repeatable**: the next person gets the same
     Build the attached design now, without asking questions. Use my integration Night Watch Console.
     ```
 
-3. Send it and wait. Studio checks the integration and all seven operations the design names, builds the
+3. Send it and wait. Studio checks the integration and all ten operations the design names, builds the
    app, then runs its own checks (styling, types, tests) and fixes what fails. This takes about 5 minutes;
    do not send another message while it works.
 
@@ -98,7 +116,8 @@ design file is how you make an app **repeatable**: the next person gets the same
 
 !!! warning "If you see *This change didn't complete*"
     Studio restores the last good version. Send the same prompt again; if it fails twice, ask for
-    `Build section A of the attached design.` first, then `Add sections B and C of the design.`
+    `Build section A of the attached design.` first, then `Add sections B and C of the design.`, then
+    `Add section E of the design.`
 
 ## 4. Open it and read your night
 
@@ -159,6 +178,20 @@ Scroll down:
 
 - [ ] (1) **Recent changes** in the last 24 hours. (2) **same segment** marks a change on your service's
       segment: the first place to look when something breaks.
+
+<!-- SHOT 28n-app-wan.png: section E with a real WAN Watch night (usage chart with budget line, QoS marker, proof window; four response-time tiles). Needs a rebuilt app on node2 after deploy. -->
+
+- [ ] **WAN Watch: Branch-1 WAN**: your second agent's night. (1) The card state and budget, (2) Time to
+      detect, Time to QoS, Time to resolve and QoS to proof for its latest run (the scheduled runs of 3.3, not
+      the sandbox tests), (3) your Mbps minute by minute against the 1.0 Mbps budget, with the moment QoS was
+      applied and the window that proved it, (4) every settled usage window read for your seat (by your agent,
+      or by Canvas in 3.1) and what it showed, (5) the WAN events merged with the branch ticket. This panel loads
+      when the app opens and on **Refresh** only: its night is over.
+
+    !!! info "Two sources, on purpose"
+        The chart uses the traffic generator's counters, one point a minute, so it is complete and cheap. Your
+        agent decided on **Secure Network Analytics** windows: those are the rows in *Usage readings*. They
+        agree within a few percent; the agent's rows are the ones that count.
 
 ## 5. Replay the night
 

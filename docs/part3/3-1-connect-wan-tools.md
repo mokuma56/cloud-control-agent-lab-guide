@@ -47,14 +47,14 @@ uses the **same seat token** and the same pattern as in 1.1.
 
 ## Check it from Canvas
 
-1. In **Canvas → Integrations → Custom Integrations**, **WAN Tools** shows **Your credential: Saved** and
-   **Enabled for me**. There is nothing to change.
+1. In **Home → Integrations** (filter **Custom**, list view), **WAN Tools** shows **Your credential: Saved** and **Enabled for
+   me**. There is nothing to change.
 
     ![43-canvas-wan-tools](../img/43-canvas-wan-tools.png){ loading=lazy }
 
-    *(1) WAN Tools (Canvas lists it as agentcore-wan-tools), (2) your credential is saved, (3) the usage references Canvas reads: how to read a WAN usage window.*
+    *(1) WAN Tools (Canvas lists it as agentcore-wan-tools), (2) your credential is saved, (3) its files: the spec plus three usage references Canvas reads, such as how to read a WAN usage window.*
 
-2. On your Canvas board, send:
+2. In your Canvas thread, send:
 
     ```text
     Using WAN Tools, what is my WAN usage? Show my watch scope and budget first. Do not change anything.

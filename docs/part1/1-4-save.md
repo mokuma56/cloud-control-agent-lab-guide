@@ -6,18 +6,19 @@
 
 ## Keep the answer
 
-Work in the Canvas board that has your best 1.3 answer.
+Work in the Canvas thread that has your best 1.3 answer.
 
-1. **Name and pin the board.** Open the board's **⋯** menu (top right). Choose **Rename** and call it
-   **`Night shift triage`**, then open **⋯** again and choose **Pin canvas** so it stays at the top of your
-   Canvas list.
+1. **Name and pin the thread.** Open the thread's **⋯** menu (top right). Choose **Rename** and call it
+   **`Night shift triage`**, then open **⋯** again and choose **Pin thread** so it stays at the top of
+   **Threads → Threads overview**.
 
     ![21a-board-menu](../img/21a-board-menu.png){ loading=lazy }
 
-    *(1) The board menu, (2) Rename: call it Night shift triage, (3) Pin canvas: keeps it at the top of your list.*
+    *(1) The thread menu, (2) Rename: call it Night shift triage, (3) Pin thread: keeps it under Pinned in Threads overview.*
 
-2. **Put the answer on the board as a card.** Canvas answers live in the chat; a card keeps one on the
-   board where you and your table can see it. In the chat, send:
+2. **Put the answer on the board as a card.** Select **Canvas** (top right) to open the thread's board
+   beside the chat. Canvas answers live in the chat; a card keeps one on the board where you and your
+   table can see it. In the chat, send:
 
     ```text
     Put your last answer (the STATUS / SEVERITY / CAUSE / EVIDENCE / NEXT STEP answer) on this board
@@ -26,17 +27,17 @@ Work in the Canvas board that has your best 1.3 answer.
 
     ![21b-keep-answer](../img/21b-keep-answer.png){ loading=lazy }
 
-    *(1) The request, (2) Canvas confirms the card, (3) the card appears on the board behind the chat.*
+    *(1) Canvas opens the board, (2) the request, (3) the card appears on the board beside the chat.*
 
-3. **Look at the card.** Collapse the chat (the panel menu next to **Sandbox Connected** →
-   **Collapsed**), then **Auto layout → Fit to view** in the right-hand toolbar.
+3. **Look at the card.** Select **View** on the **Added to canvas** note in the chat, then the full-screen icon
+   at the top right of the card to read it full size.
 
     ![21c-answer-card](../img/21c-answer-card.png){ loading=lazy }
 
     *(1) Your known-good answer as a card, (2) the CAUSE with the change ID: proof the method finds a real root cause.*
 
     It is your known-good example: proof that the method finds a real root cause, cites the change ID
-    and sets a severity you can defend. Open the chat again from the left-hand toolbar when you are done.
+    and sets a severity you can defend. Close the card when you are done; it stays on the board.
 
 ## Turn your prompt into a method
 
@@ -82,7 +83,7 @@ Each run, answer one question: is anything hurting it, and what should happen ne
 ## Before the break
 
 The proctors now clear the standing fault. Take two minutes to run your general method once more, pointed at the service that had the fault, **PseudoCo's branch wired users**. Paste
-this into a **new** Canvas board (or your own wording, with the same service):
+this into a **new** Canvas thread (or your own wording, with the same service):
 
 ```text
 You are the night-shift engineer for PseudoCo's branch wired users.
@@ -100,7 +101,13 @@ Each run, answer one question: is anything hurting it, and what should happen ne
    If STATUS is healthy and an open ticket's problem is now fixed, resolve that ticket: a work note
    with the evidence, a comment telling the caller what fixed it, then state resolved with close_code
    "Solved (Permanently)" and close_notes naming the change that fixed it.
+
+Run this check now.
 ```
+
+!!! note "Keep the last line"
+    The method describes a role ("You are the night-shift engineer…"). Without **Run this check now.**
+    Canvas may take it as background instructions and only ask what to check.
 
 It should come back `STATUS: healthy` and name the change ticket that backed out the Leaf1 change.
 A method that finds the fault and then reports healthy after the fix is one you can trust.
@@ -124,7 +131,7 @@ comment to the caller (scroll down for its evidence and the branch-ops note).*
 
 *(1) STATUS healthy after the fix, (2) CAUSE names both tickets: the change that broke the ports and the one that restored them.*
 
-- [ ] Your board is named **Night shift triage**, pinned, and has the **Known-good answer** card.
+- [ ] Your thread is named **Night shift triage**, pinned, and its board has the **Known-good answer** card.
 - [ ] Your general triage method is saved in a note.
 - [ ] After the fault is cleared, your method returns `STATUS: healthy` and resolves your Branch-1 ticket
       with the change that fixed it.

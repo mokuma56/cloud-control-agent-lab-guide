@@ -75,8 +75,8 @@ only on a window after QoS that is under budget.*
 
 ![45b-wan-agent-integrations](../img/45b-wan-agent-integrations.png){ loading=lazy }
 
-*Further down: (1) **API integrations** are WAN Tools and PseudoCo Service Desk, (2) **Agent version v1 saved**,
-(3) v1 **Draft**.*
+*Further down: (1) **API integrations** are WAN Tools and PseudoCo Service Desk, (2) **v1**, the saved version,
+(3) **Draft** until you schedule it.*
 
 - [ ] **Instructions** call `get_my_watch_scope` first and use only your watch source.
 - [ ] **Instructions** stop on `window_partial` or no data, and never apply QoS twice.

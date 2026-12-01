@@ -137,19 +137,19 @@ Open-Meteo for my site. One PseudoCo Service Desk incident for the service I pro
 per action, resolved (not closed) after the clean check. No other IP and no shared configuration touched.
 ```
 
-**What a pass looks like** (seat T1-A, port scan):
+**What a pass looks like** (seat T6-B, a C2-style beacon to the DMZ web server):
 
 ![27a-autostop-result](../img/27a-autostop-result.png){ loading=lazy }
 
-*(1) STATUS: RESOLVED, (2) the summary says what it found and when it contained it.*
+*(1) STATUS: Resolved, contained and verified, (2) the summary says what it found, that it stopped only its own source, and that the firewall stayed quiet after the stop.*
 
 ![25c-test4-evidence](../img/25c-test4-evidence.png){ loading=lazy }
 
-*Evidence: (1) the agent learned its own seat first and saw the lane running, (2) it decided from the 5-minute window: one source, five ports on one host, no IPS events, still a port scan.*
+*Evidence: (1) the agent learned its own seat first and saw the lane running, (2) it decided from the 5-minute window: one source, one destination and port, the same URL and user agent every time, no IPS events, still a beacon.*
 
 ![27b-autostop-chain](../img/27b-autostop-chain.png){ loading=lazy }
 
-*The containment chain, in order: (1) signal_issue raised the alert, (2) stop_my_lane on its own source, lane confirmed stopped, (3) since_stop all 0: nothing arrived after the stop, (4) clear_issue: the tile goes green. Under a minute from alert to green: the since_stop check waits about 20 seconds after the stop, so the traffic that is already on its way has arrived before it counts.*
+*The containment chain in the report: (1) verification: since_stop all 0 after the stop, lane confirmed stopped, (2) the alert: raised as major, then cleared, so the tile went red, striped, then green, (3) the incident it opened, with a work note per action, resolved (not closed). The since_stop check waits about 20 seconds after the stop, so traffic already on its way has arrived before it counts.*
 
 - [ ] Test 4 passed: your tile went red, striped, then green, the report says STATUS resolved, and it
       names **your** integration for `signal_issue` and `clear_issue`.
@@ -206,8 +206,9 @@ undetected). Your agent turns it red when it finds it.
         - **Local run time**: the slot from step 1. The list is in 5-minute steps and in your laptop's
           time zone; Studio converts it to UTC.
         - **Max runs**: `1`. One run is all you need, and the schedule stops by itself.
-        - **Trigger prompt**: keep Studio's text (for example *Run the ... night-watch review.*). It is
-          the message your agent receives when the schedule fires.
+        - **Trigger prompt**: the message your agent receives when the schedule fires. If the box is
+          empty, type: `Run the night-watch review now: check my watch source and act on what you find,
+          following your instructions.`
         - Select **Schedule**.
 
         ![18b-schedule-dialog](../img/18b-schedule-dialog.png){ loading=lazy }
@@ -236,7 +237,7 @@ undetected). Your agent turns it red when it finds it.
     so your tile turns red the same way. It is quicker to start, but nobody is asleep: you are the one
     asking, and Canvas's triage note makes it ask you before it stops anything.
 
-    1. Open **Canvas** and your board from Part 1 (or **+ New**).
+    1. Open **Home → Threads** and your thread from Part 1 (or **New thread**).
     2. Go to [2.5](2-5-lights-out.md) and send this prompt there when you are ready:
 
         ```text
