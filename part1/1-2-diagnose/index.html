@@ -653,10 +653,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#climb-the-prompt-ladder" class="md-nav__link">
+  <a href="#run-the-four-prompt-tests" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Climb the prompt ladder
+        Run the four prompt tests
       
     </span>
   </a>
@@ -1535,23 +1535,23 @@
 <p>"Since a few minutes ago, people plugged into the branch switch get a network link but no IP
 address. Wi-Fi is fine." - Branch office manager</p>
 </blockquote>
-<h2 id="climb-the-prompt-ladder">Climb the prompt ladder</h2>
+<h2 id="run-the-four-prompt-tests">Run the four prompt tests</h2>
 <p>Work in your Canvas thread. Send one prompt at a time and read the answer before the next. Canvas
 shows its plan and the commands it runs; open them to see which Cisco integration it used.</p>
 <div class="admonition tip">
-<p class="admonition-title">Use the rungs as written</p>
-<p>Each rung names the system and the data to read. A short prompt of your own ("use live data") lets
+<p class="admonition-title">Use the tests as written</p>
+<p>Each test names the system and the data to read. A short prompt of your own ("use live data") lets
 Canvas guess, and it may pick another platform it can reach, such as Nexus Dashboard or Intersight.
-If its plan shows anything other than Meraki, send Rung 2 as written.</p>
+If its plan shows anything other than Meraki, send Test 2 as written.</p>
 </div>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><input id="__tabbed_1_4" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Rung 1: symptom</label><label for="__tabbed_1_2">Rung 2: correlate</label><label for="__tabbed_1_3">Rung 3: root cause with evidence</label><label for="__tabbed_1_4">Rung 4: proposed fix</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><input id="__tabbed_1_4" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Test 1: symptom</label><label for="__tabbed_1_2">Test 2: correlate</label><label for="__tabbed_1_3">Test 3: root cause with evidence</label><label for="__tabbed_1_4">Test 4: proposed fix</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>Wired users on the USC-Engineering Meraki Cloud Fabric (SITE-105) leaf access ports get link but
 no IP address, starting recently. What could cause this?
 </code></pre></div>
 <p>Canvas picks the Meraki Cloud Fabric and often already reads the change log. Open its plan and note
-which data it chose. The next rungs make it show and source that data.</p>
+which data it chose. The next tests make it show and source that data.</p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>Check the Meraki org USC-Engineering: switch port configuration and status on Leaf1 and Leaf2,
@@ -1581,9 +1581,9 @@ If the fault started a while before you asked, Canvas may point out that the cha
 ticket from Lab Tools. In 1.3 you make that, plus
 business impact, severity and on-call, part of a fixed answer format.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/04b-fault-cause.png" data-desc-position="bottom"><img alt="04b-fault-cause" loading="lazy" src="../../img/04b-fault-cause.png"></a></p>
-<p><em>A good rung 3 answer: (1) the root cause ties the Leaf1 port change to a time, (2) the Meraki change log shows ports 1 and 3 changed from VLAN 1 to 999.</em></p>
+<p><em>A good test 3 answer: (1) the root cause ties the Leaf1 port change to a time, (2) the Meraki change log shows ports 1 and 3 changed from VLAN 1 to 999.</em></p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/06-fault-nextstep.png" data-desc-position="bottom"><img alt="06-fault-nextstep" loading="lazy" src="../../img/06-fault-nextstep.png"></a></p>
-<p><em>A good rung 4 answer: (1) a concrete fix that makes Leaf1 match Leaf2, then how to verify it, (2) no change made.</em></p>
+<p><em>A good test 4 answer: (1) a concrete fix that makes Leaf1 match Leaf2, then how to verify it, (2) no change made.</em></p>
 </div>
 <h2 id="what-you-did-and-learned">What you did and learned</h2>
 <p><strong>What you did:</strong> you started from a user complaint with no device names and climbed four prompts.
@@ -1592,7 +1592,7 @@ log, compared Leaf1 with Leaf2, named the ports moved to VLAN 999, and proposed 
 changing anything.</p>
 <p><strong>What you learned:</strong></p>
 <ul class="task-list">
-<li><strong>Specific prompts get specific evidence.</strong> Each rung asked for one more thing (real data, a
+<li><strong>Specific prompts get specific evidence.</strong> Each test asked for one more thing (real data, a
   comparison, sources, a fix), and the answer moved from possibilities to a cause you can check.</li>
 <li><strong>Ask for sources and say "do not change".</strong> You can verify an answer with named sources, and an
   assistant that only proposes is safe to use on production.</li>

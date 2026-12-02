@@ -1985,7 +1985,10 @@ agent reads comments on its next run.</p>
 </table>
 <p>The Service Desk operations your agent can call are in the <a href="../reference/tools/#pseudoco-service-desk">Lab Tools reference</a>.</p>
 <h2 id="the-room-wall">The room wall</h2>
-<p>There are no lights on the tables. Instead, the room screen shows the <strong>Night Watch wall</strong>: all 30 seats,
+<p>There are no lights on the tables. Instead, the room screen shows the <strong>room wall</strong>. It has two modes: the
+proctor switches it from <strong>Night Watch</strong> (Parts 1 and 2) to <strong>WAN Watch</strong> (Part 3).</p>
+<h3 id="night-watch">Night Watch</h3>
+<p>In Night Watch the wall shows all 30 seats,
 one column per table, headed by the service that table protects. Your seat ID is <code>T&lt;table&gt;-&lt;letter&gt;</code>,
 for example <strong>T3-C</strong> is table 3, seat C. The small colored dot on your tile matches your seat card.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../img/20-wall.png" data-desc-position="bottom"><img alt="20-wall" loading="lazy" src="../img/20-wall.png"></a></p>
@@ -2033,6 +2036,48 @@ for example <strong>T3-C</strong> is table 3, seat C. The small colored dot on y
 </table>
 <p>When every open seat at a table is resolved, <strong>ALL CLEAR</strong> pops up over that table for a few seconds. It is not a race: agents run at different
 times, so tiles change at different times.</p>
+<h3 id="wan-watch">WAN Watch</h3>
+<p>In Part 3 the same wall follows the branch SD-WAN link instead: each seat's bulk traffic against its 1 Mbps
+budget, and the link's total against the room's budget.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../img/48-wall-wan-states.png" data-desc-position="bottom"><img alt="48-wall-wan-states" loading="lazy" src="../img/48-wall-wan-states.png"></a></p>
+<p><em>WAN Watch: (1) amber: over budget, no agent has reported it yet, (2) red: the WAN agent raised its alert, (3) striped: QoS applied, verifying, (4) green: resolved, (5) the legend.</em></p>
+<table>
+<thead>
+<tr>
+<th>Your tile</th>
+<th>Means</th>
+<th>Who changes it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grey, <strong>Quiet</strong></td>
+<td>Your seat's WAN traffic has not started yet</td>
+<td>the proctor starts one group at a time</td>
+</tr>
+<tr>
+<td>Amber, <strong>Over budget</strong></td>
+<td>Your seat sends more than its budget and no agent has reported it yet</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Red, <strong>Alert</strong></td>
+<td>Your WAN agent called <code>signal_issue</code></td>
+<td>your agent</td>
+</tr>
+<tr>
+<td>Red stripes, <strong>QoS applied</strong></td>
+<td>Your agent called <code>apply_my_qos</code>; the proof arrives about 8 minutes later</td>
+<td>your agent</td>
+</tr>
+<tr>
+<td>Green, <strong>Resolved ✓</strong></td>
+<td>A window after the QoS change shows you under budget, and your agent cleared the alert</td>
+<td>your agent</td>
+</tr>
+</tbody>
+</table>
+<p>The link chart and the full wall are in <a href="../part3/3-1-connect-wan-tools/">3.1</a>.</p>
 
 
 

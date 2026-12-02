@@ -1725,25 +1725,34 @@ you used then.</p>
 <div class="tabbed-block">
 <ol>
 <li><strong>Studio → Build → Integrations → Add → REST API</strong>, <strong>Use URL</strong>:
-   <code>https://lab.usc-engineering.com:8443/openapi-wantools.json</code></li>
-<li>Name it <code>My WAN Tools - REST</code>, product key <code>my-wan-tools-rest-&lt;your seat key&gt;</code>, and give it your seat
-   token.</li>
-<li>Write your own usage guidance: when the agent may call <code>apply_my_qos</code> (a settled window over budget,
-   own seat only, once), and when not (a partial window, or QoS already applied).</li>
+   <code>https://lab.usc-engineering.com:8443/openapi-mywan.json</code>
+   (the same 11 operations as WAN Tools, on its own address <code>/mywan</code>: Studio allows one integration
+   per address, and WAN Tools already holds <code>/wan</code>).</li>
+<li><strong>Configure:</strong> display name <code>My WAN Tools - REST</code>, product key <code>my-wan-tools-rest-&lt;your seat key&gt;</code>,
+   and your seat token.</li>
+<li>Open <strong>Help agents use this API (optional)</strong> and write your own usage guidance: when the agent may
+   call <code>apply_my_qos</code> (a settled window over budget, own seat only, once), and when not (a partial
+   window, or QoS already applied). Select <strong>Continue</strong> (not Enter), then <strong>Save draft</strong>.</li>
 </ol>
 </div>
 <div class="tabbed-block">
 <ol>
-<li>In your lab workspace, add a tool to <code>tools.py</code> that reads your WAN usage:
-   <code>broker.get("/wan/v1/wan/usage")</code>.</li>
-<li>Write its description for the agent: what the numbers mean, and that the window lags about 3 minutes.</li>
-<li><strong>Save &amp; restart</strong>, then <strong>Test a tool</strong>.</li>
+<li>In your lab workspace, add two tools at the end of <code>tools.py</code>, the same way <code>clear_issue</code> is built:<ul>
+<li><code>get_my_wan_usage</code>, returning <code>broker.get("/wan/v1/wan/usage")</code></li>
+<li><code>apply_my_qos</code>, returning <code>broker.post("/wan/v1/wan/qos")</code></li>
+</ul>
+</li>
+<li>Write each description for the agent: what the usage numbers mean, that the window lags about 3
+   minutes, and that <code>apply_my_qos</code> is called once, only when a settled window is over budget.</li>
+<li><strong>Save &amp; restart</strong>, then <strong>Test a tool</strong> with <code>get_my_wan_usage</code>: you get your Mbps, budget and window.
+   Your <strong>My Lab Tools - MCP</strong> integration from 2.3 picks up the new tools.</li>
 </ol>
 </div>
 </div>
 </div>
-<p><strong>Then:</strong> in your Branch WAN Watch agent, replace WAN Tools with your integration (<strong>Refine</strong>: <em>"Use My WAN
-Tools for usage and QoS instead of WAN Tools."</em>) and rerun 3.2's Test 1. Restart your WAN test first.</p>
+<p><strong>Then:</strong> in your Branch WAN Watch agent, ask Studio to switch (<em>"Use My WAN Tools - REST for usage and QoS
+instead of WAN Tools."</em>, or <em>My Lab Tools - MCP</em> for Path B), then rerun 3.2's Test 1. Select <strong>Restart my
+WAN test</strong> in 3.2 first.</p>
 <p><strong>Pass:</strong></p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> Test 1 still passes, and the report names <strong>your</strong> integration for each call.</li>
