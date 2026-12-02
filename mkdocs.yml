@@ -111,8 +111,9 @@ nav:
           - part4/index.md
           - "4.1 Build Mission Control": part4/4-1-mission-control.md
       - Conclusion: conclusion.md
-      - "Appendix: Challenge scenarios": appendix/challenges.md
+      - "Appendix: Challenges": appendix/challenges.md
   - Reference:
+      - reference/scenarios.md
       - reference/tools.md
       - reference/output-contract.md
       - reference/evidence.md

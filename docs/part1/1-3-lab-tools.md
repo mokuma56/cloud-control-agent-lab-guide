@@ -122,7 +122,7 @@ business impact (payments at a critical service), (3) caused by the Leaf1 change
     ticket stays open: in 1.4 your re-check verifies the fix and resolves it, and you close it on
     **My tickets** as the caller would.
 
-## Quick second test: the red herring
+## Quick second test: not the network
 
 Start a **new** thread (**Threads → New thread**) and ask:
 

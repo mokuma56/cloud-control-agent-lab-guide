@@ -303,7 +303,7 @@ Pick **one**. If you have never written code, take Path A.
         answers (the take-home kit has them as `tools_solution.py`).
 
 !!! tip "Fast finishers"
-    Add a tool of your own: a weather lookup for the branch, a Webex message, a ticket. See
-    [Challenge scenarios](../appendix/challenges.md#d-stretch-challenges).
+    Your agent gets the weather in 2.4. After Part 3, [challenge 6](../appendix/challenges.md#6-your-own-wan-integration)
+    has you build a second integration of your own, for WAN Watch.
 
 - [ ] My tile turned red on the wall, and I cleared it (back to amber: my traffic keeps running until 2.4).

@@ -129,7 +129,7 @@ flowchart TB
 | 3:45 | 10 | 5 | [4.1 Build Mission Control](part4/4-1-mission-control.md) | An app built from a design file; the night played back and replayed live |
 | 3:55 | 5 | - | [Conclusion](conclusion.md) | What you built; one agent idea for your own company; wrap |
 
-Finished early? The [challenge scenarios](appendix/challenges.md) have another hour of work.
+Finished early? The [Appendix: Challenges](appendix/challenges.md) has eight more, 5 to 25 minutes each.
 
 ## PseudoCo Service Desk: what you see
 
@@ -219,7 +219,7 @@ agent reads comments on its next run.
 | Part 1, as soon as the branch breaks | *Branch-1: Wi-Fi says connected but nothing loads, card payments failing* | You, in Canvas (1.3). Resolved for you when the proctors back out the change (1.4); you close it |
 | 2.2 and 2.4 tests | Your agent's own incident, marked *test run* | Your agent opens and resolves it |
 | Start of 2.5 Lights Out | A user complaint about the service your table protects | Your agent, on its next run: it works that ticket instead of opening a new one |
-| Challenges (appendix E) | Extra tickets a proctor opens for you | You or your agent |
+| [Challenges](appendix/challenges.md) 1-3 | Extra tickets a proctor opens for you | You or your agent |
 
 The Service Desk operations your agent can call are in the [Lab Tools reference](reference/tools.md#pseudoco-service-desk).
 

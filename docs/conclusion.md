@@ -54,7 +54,7 @@ Two or three tables share their card with the room in one minute each.
 - **Your work in the tenant:** your Canvas threads, Studio agent, app and integrations stay until the
   proctors reset the tenant after the session. Copy your prompts, manifest text and design file if you
   want them.
-- **More to try:** the [Appendix](appendix/challenges.md) lists every challenge scenario in this lab.
+- **More to try:** the [Appendix: Challenges](appendix/challenges.md) has eight more to try, including your own WAN integration.
 - **Survey:** please fill it in before you leave. It decides what we build next.
 
 Thank you, and sleep well.
