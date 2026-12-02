@@ -20,6 +20,19 @@ configuration.
   has loading, empty and error states; on error keep the last data and mark it "stale". Load on open,
   refresh every 60 s while visible.
 
+## Required fetch/state/view architecture
+
+Keep every feature in sections A, B, C and E. Use the following architecture so Studio can verify the integration code:
+
+1. Discover the exact Night Watch Console connection ID and operation paths first. Write every integrationJson call with the literal discovered connection ID, a literal method and a literal documented path. Use the SDK's documented request fields for query parameters.
+2. Fetch layer: use separate named async loaders for the core, WAN and live views. Each loader performs explicit API calls and stores each endpoint's raw response in its own React state. Use direct awaits or Promise.all with direct integrationJson calls, then destructure the results into named variables. Do not index or map over a batch result array. Preserve separate loading/error/stale states for each endpoint.
+3. Keep the fetch layer free of array transformation callbacks. Do not put .map, .flatMap, .filter, .reduce, .sort or .forEach callbacks in async API loaders or their inline request handlers. If a loader must inspect a list, use a straightforward for-of loop.
+4. View layer: derive the merged timelines, ticket notes, metrics, evidence bars, WAN chart points and display labels from saved state. Put formatting, validation, filtering, merging, mapping and sorting in named pure functions at module scope that never call an integration, change state, schedule work or close over a loader. React rendering may map over saved state or these derived arrays. Do not mix API calls and data-transform callbacks in the same function.
+5. Do not create arrays/maps/objects of API callbacks or request descriptors. Do not dispatch requests through .map or generic callback-based batch helpers. Do not pass integrationJson/integrationFetch as values.
+6. For 429, use a bounded two-attempt loop in the endpoint function: await a Promise-based 60-second pause and repeat the same literal call. Do not recursively call a loader, and do not pass an API loader to setTimeout. A timeout may only resolve the pause Promise.
+7. Keep the original 60-second and 10-second refresh rules using setInterval with simple inline callbacks calling the named loaders. Check document.visibilityState inside the callback. Do not register network loaders as focus/visibility event listeners.
+8. Keep replay_my_attack as one explicit POST in its user-confirmed handler. Preserve all playback, WAN exclusions, stale/error handling and stop conditions below. Use mocked responses in tests; do not call live APIs from build tools. Run normal verification without weakening checks.
+
 ## Data contract (exact responses: use these field names)
 
 Any field may be null or missing: show "-" and keep rendering. Ignore unlisted fields. Lists may be empty.
@@ -129,18 +142,21 @@ loads on open and on Refresh only: it is NOT part of the 60 s refresh or of live
 and my seat token has a shared rate limit).
 
 1. **Status row**: a large pill from `card_state` (WAN wording above), "Budget 1.0 Mbps" from
-   `budget_mbps`, QoS "Applied at <qos.applied_at>" or "Not applied", and `use_case_now` as a small note
-   ("Room now: Night Watch" or "Room now: WAN Watch").
+   `budget_mbps`, QoS "Applied at <time>" (plus "removed at <time>" when there is one) or "Not applied",
+   and `use_case_now` as a small note ("Room now: Night Watch" or "Room now: WAN Watch"). The QoS time is
+   `qos.applied_at` when present, else the time of the latest `qos_applied` event in `events`; "removed at"
+   is the latest `qos_removed` event after it. After the proctor switches the room back, `qos.applied` is
+   false and `qos.applied_at` is null, but the night's events still have `qos_applied`.
 2. **Response times**: four tiles from `metrics_seconds` as m:ss, or "not yet": Time to detect, Time to
    QoS, Time to resolve, QoS to proof (`qos_to_resolve`). Caption: "Latest run, from <run_started_at>".
 3. **Usage chart**: a line chart of `usage_series` (x = time, y = Mbps), a dashed horizontal line at
-   `budget_mbps` labelled "budget", a vertical marker at `qos.applied_at` labelled "QoS applied", and the
+   `budget_mbps` labelled "budget", a vertical marker at the QoS time from item 1 labelled "QoS applied", and the
    points where `marked` is true drawn in a second color. Shade `proof_window` (from-to) green when present
-   and label it "proof: <mbps> Mbps". Caption: "Traffic generator counters, one point a minute. My agent
+   and label it "proof: <proof_window.mbps> Mbps" (a number, 3 decimals). Caption: "Traffic generator counters, one point a minute. My agent
    decided on Secure Network Analytics windows (Usage readings, below)."
 4. **Usage readings**: a table of `agent_readings` (every get_my_wan_usage answer for my seat: my agent's
    runs and tests, and any Canvas question), newest first: time, window (from-to as local
-   hh:mm), Mbps, and chips "over budget" (red) or "under budget" (green), "partial" (grey) when
+   hh:mm), Mbps (each entry's numeric `mbps`, 3 decimals), and chips "over budget" (red) or "under budget" (green), "partial" (grey) when
    `window_partial`, "after QoS" (blue) when `window_after_qos` is true, and the source. Empty: "No usage
    readings yet."
 5. **WAN timeline**: `events` oldest first (time, name; for alert_raised the severity and quoted summary;

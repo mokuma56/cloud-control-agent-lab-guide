@@ -1722,13 +1722,12 @@ its next scheduled slot. When the card turns <strong>Resolved</strong>, the time
 </div>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/28b-app-built.png" data-desc-position="bottom"><img alt="The finished app: header, card state and response times" src="../../img/28b-app-built.png"></a></p>
 <ol>
-<li>Your app's name, with your seat.</li>
-<li><strong>Header</strong>: your seat, the service you protect, your watch source, your card state and when it last
-   refreshed.</li>
-<li><strong>Replay the night</strong> (step 5).</li>
+<li><strong>Header</strong>: your seat, the service you protect and your watch source, with when it last refreshed.</li>
+<li>Your card state.</li>
+<li><strong>Refresh</strong> and <strong>Replay the night</strong> (step 5).</li>
 <li><strong>Response times</strong>: Time to detect, Time to contain and Time to resolve, or <em>not yet</em>.</li>
-<li><strong>Install</strong> adds the app to your <strong>Apps</strong> menu (see the tip below).</li>
 </ol>
+<p><strong>Install</strong> (top right of the builder) adds the app to your <strong>Apps</strong> menu (see the tip below).</p>
 <div class="admonition tip">
 <p class="admonition-title">Install it to keep it</p>
 <p><strong>Install</strong> opens a dialog: set <strong>App name</strong> to <code>&lt;your seat&gt; Mission Control</code> and select <strong>Install</strong>. After a
@@ -1767,8 +1766,7 @@ you still confirm and close them in <strong>My tickets</strong>.
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> (1) <strong>Recent changes</strong> in the last 24 hours. (2) <strong>same segment</strong> marks a change on your service's
       segment: the first place to look when something breaks.</li>
 </ul>
-<!-- SHOT 28n-app-wan.png: section E with a real WAN Watch night (usage chart with budget line, QoS marker, proof window; four response-time tiles). Needs a rebuilt app on node2 after deploy. -->
-
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/28n-app-wan.png" data-desc-position="bottom"><img alt="WAN Watch: Branch-1 WAN in the app" src="../../img/28n-app-wan.png"></a></p>
 <ul class="task-list">
 <li class="task-list-item">
 <p><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> <strong>WAN Watch: Branch-1 WAN</strong>: your second agent's night. (1) The card state and budget, (2) Time to
@@ -1864,8 +1862,8 @@ your agent handles it again for real.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/28j-replay-resolved.png" data-desc-position="bottom"><img alt="Your agent handled it" src="../../img/28j-replay-resolved.png"></a></p>
 </li>
 <li class="task-list-item">
-<p><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> (1) <strong>Response times</strong> fill in. In this run, started from <strong>Test</strong>: 3:45 to detect, 0:07 to contain,
-      4:08 to resolve. From a schedule, time to detect includes the wait for the slot.</p>
+<p><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> (1) <strong>Response times</strong> fill in. In this run, from a schedule: 11:50 to detect (it includes the wait
+      for the slot), 0:05 to contain, 12:22 to resolve. Run from the <strong>Test</strong> tab, detect takes a few minutes.</p>
 </li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> (2) The <strong>Timeline</strong> shows each step, with your agent's alert in its own words and its ticket notes.</li>
 </ol>
