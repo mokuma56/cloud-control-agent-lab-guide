@@ -112,22 +112,22 @@ flowchart TB
 | Clock | Min | Step | Module | You finish with |
 | --- | --- | --- | --- | --- |
 | 0:00 | 10 | - | [Before you start](setup.md) | Seat card, logged in |
-| 0:10 | 18 | 1 | [1.1 Orientation](part1/1-1-orientation.md) | Canvas, Studio, Lab Tools and your ticket queue open |
-| 0:28 | 25 | 1 | [1.2 Multi-domain diagnosis](part1/1-2-diagnose.md) | Root cause from Cisco data alone |
-| 0:53 | 30 | 1 | [1.3 Make it yours: Lab Tools](part1/1-3-lab-tools.md) | Same answer plus change ID, business impact, severity, written into the user's ticket |
-| 1:23 | 12 | 2 | [1.4 Save the triage method](part1/1-4-save.md) | Pinned Canvas and your general triage prompt |
-| 1:35 | 10 | - | Break | |
-| 1:45 | 25 | 3 | [2.1 Shape the agent](part2/2-1-shape-agent.md) | Draft agent, manifest reviewed |
-| 2:10 | 15 | 3 | [2.2 Sandbox test](part2/2-2-test-publish.md) | Three tests passed, Schedule unlocked |
-| 2:25 | 30 | 3 | [2.3 Build your custom workflow](part2/2-3-custom-workflow.md) | Your own integration turns your seat red on the wall |
-| 2:55 | 20 | 3 | [2.4 Wire it in and choose how it runs](part2/2-4-wire-schedule.md) | Weather added, four tests passed, scheduled or Canvas chosen |
-| 3:15 | 25 | 3 | [2.5 Lights Out](part2/2-5-lights-out.md) | Light on at detection, off when fixed, ticket resolved and closed |
-| 3:40 | 5 | - | The proctor switches the room to WAN Watch | The wall shows the branch link; group 1's WAN traffic starts |
-| 3:45 | 10 | 4 | [3.1 Connect WAN Tools](part3/3-1-connect-wan-tools.md) | WAN Tools configured; your first WAN usage reading |
-| 3:55 | 20 | 4 | [3.2 Shape and test the WAN agent](part3/3-2-shape-test.md) | A second agent, three tests passed, Schedule unlocked |
-| 4:15 | 15 | 4 | [3.3 Schedule it and watch](part3/3-3-schedule-watch.md) | Amber, red, QoS applied, green; branch ticket resolved |
-| 4:30 | 15 | 5 | [4.1 Build Mission Control](part4/4-1-mission-control.md) | An app built from a design file; the night played back and replayed live |
-| 4:45 | 5 | - | [Conclusion](conclusion.md) | What you built; one agent idea for your own company; wrap |
+| 0:10 | 15 | 1 | [1.1 Orientation](part1/1-1-orientation.md) | Canvas, Studio, Lab Tools and your ticket queue open |
+| 0:25 | 20 | 1 | [1.2 Multi-domain diagnosis](part1/1-2-diagnose.md) | Root cause from Cisco data alone |
+| 0:45 | 25 | 1 | [1.3 Make it yours: Lab Tools](part1/1-3-lab-tools.md) | Same answer plus change ID, business impact, severity, written into the user's ticket |
+| 1:10 | 10 | 2 | [1.4 Save the triage method](part1/1-4-save.md) | Pinned Canvas and your general triage prompt |
+| 1:20 | 10 | - | Break | |
+| 1:30 | 20 | 3 | [2.1 Shape the agent](part2/2-1-shape-agent.md) | Draft agent, manifest reviewed |
+| 1:50 | 15 | 3 | [2.2 Sandbox test](part2/2-2-test-publish.md) | Three tests passed, Schedule unlocked |
+| 2:05 | 25 | 3 | [2.3 Build your custom workflow](part2/2-3-custom-workflow.md) | Your own integration turns your seat red on the wall |
+| 2:30 | 15 | 3 | [2.4 Wire it in and choose how it runs](part2/2-4-wire-schedule.md) | Weather added, four tests passed, scheduled or Canvas chosen |
+| 2:45 | 20 | 3 | [2.5 Lights Out](part2/2-5-lights-out.md) | Light on at detection, off when fixed, ticket resolved and closed |
+| 3:05 | 5 | - | The proctor switches the room to WAN Watch | The wall shows the branch link; group 1's WAN traffic starts |
+| 3:10 | 10 | 4 | [3.1 Connect WAN Tools](part3/3-1-connect-wan-tools.md) | WAN Tools configured; your first WAN usage reading |
+| 3:20 | 15 | 4 | [3.2 Shape and test the WAN agent](part3/3-2-shape-test.md) | A second agent, three tests passed, Schedule unlocked |
+| 3:35 | 10 | 4 | [3.3 Schedule it and watch](part3/3-3-schedule-watch.md) | Amber, red, QoS applied, green; branch ticket resolved |
+| 3:45 | 10 | 5 | [4.1 Build Mission Control](part4/4-1-mission-control.md) | An app built from a design file; the night played back and replayed live |
+| 3:55 | 5 | - | [Conclusion](conclusion.md) | What you built; one agent idea for your own company; wrap |
 
 Finished early? The [challenge scenarios](appendix/challenges.md) have another hour of work.
 

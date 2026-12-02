@@ -137,19 +137,19 @@ Open-Meteo for my site. One PseudoCo Service Desk incident for the service I pro
 per action, resolved (not closed) after the clean check. No other IP and no shared configuration touched.
 ```
 
-**What a pass looks like** (seat T6-B, a C2-style beacon to the DMZ web server):
+**What a pass looks like** (seat T1-A, a port scan of the Employee Intranet host):
 
 ![27a-autostop-result](../img/27a-autostop-result.png){ loading=lazy }
 
-*(1) STATUS: Resolved, contained and verified, (2) the summary says what it found, that it stopped only its own source, and that the firewall stayed quiet after the stop.*
+*(1) STATUS: resolved, (2) the summary says what it found, that it was contained, and that the source stayed quiet after the stop (0 events).*
 
 ![25c-test4-evidence](../img/25c-test4-evidence.png){ loading=lazy }
 
-*Evidence: (1) the agent learned its own seat first and saw the lane running, (2) it decided from the 5-minute window: one source, one destination and port, the same URL and user agent every time, no IPS events, still a beacon.*
+*Evidence: (1) the agent learned its own seat first and saw the lane running, (2) it decided from the 5-minute window: one source to five ports on one host is a port scan, even with no IPS events and every connection allowed.*
 
 ![27b-autostop-chain](../img/27b-autostop-chain.png){ loading=lazy }
 
-*The containment chain in the report: (1) verification: since_stop all 0 after the stop, lane confirmed stopped, (2) the alert: raised as major, then cleared, so the tile went red, striped, then green, (3) the incident it opened, with a work note per action, resolved (not closed). The since_stop check waits about 20 seconds after the stop, so traffic already on its way has arrived before it counts.*
+*The containment chain in the report, each step confirmed by its API result: (1) it opened its own incident (no open ticket covered this service), (2) raised the alert as major, so the tile went red, (3) stopped only its own source, then re-ran the events check: since_stop all 0, (4) cleared the alert, so the tile went green, (5) resolved the incident (not closed). The since_stop check waits about 20 seconds after the stop, so traffic already on its way has arrived before it counts.*
 
 - [ ] Test 4 passed: your tile went red, striped, then green, the report says STATUS resolved, and it
       names **your** integration for `signal_issue` and `clear_issue`.

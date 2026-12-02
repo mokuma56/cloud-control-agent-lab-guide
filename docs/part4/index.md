@@ -13,7 +13,7 @@ stopwatch.
 
 | Module | Min | You finish with |
 | --- | --- | --- |
-| [4.1 Build Mission Control](4-1-mission-control.md) | 15 | An app built from a design file; the night played back and replayed live |
+| [4.1 Build Mission Control](4-1-mission-control.md) | 10 | An app built from a design file; the night played back and replayed live |
 
 ```mermaid
 sequenceDiagram

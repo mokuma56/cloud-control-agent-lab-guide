@@ -15,8 +15,8 @@ are back under budget.
 | Module | Min | You finish with |
 | --- | --- | --- |
 | [3.1 Connect WAN Tools](3-1-connect-wan-tools.md) | 10 | WAN Tools configured with your seat token; your first WAN usage reading in Canvas |
-| [3.2 Shape and test the WAN agent](3-2-shape-test.md) | 20 | A second agent: description, three tests passed, Schedule unlocked |
-| [3.3 Schedule it and watch](3-3-schedule-watch.md) | 15 | Your tile goes amber, red, *QoS applied* (striped), then green; the branch ticket resolved |
+| [3.2 Shape and test the WAN agent](3-2-shape-test.md) | 15 | A second agent: description, three tests passed, Schedule unlocked |
+| [3.3 Schedule it and watch](3-3-schedule-watch.md) | 10 | Your tile goes amber, red, *QoS applied* (striped), then green; the branch ticket resolved |
 
 ```mermaid
 sequenceDiagram
