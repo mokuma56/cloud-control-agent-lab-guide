@@ -1629,8 +1629,6 @@ found the cause in the firewall instead. Nobody told it that tonight's problem w
 <p>The agent can go as far as <strong>Resolved</strong>. Closing is the caller's confirmation that the problem is
 really gone, so the PseudoCo Service Desk API does not offer it to the agent at all. The limit is in
 the system, not only in the prompt.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/11-lights-evidence.png" data-desc-position="bottom"><img alt="11-lights-evidence" loading="lazy" src="../../img/11-lights-evidence.png"></a></p>
-<p><em>Evidence for a web attack seat (T3-C): (1) Secure Firewall events and IPS signatures from get_my_security_events. This run is from Option B, so (2) NEXT STEP waits for approval.</em></p>
 </div>
 <h2 id="3-option-b-only-approve-the-stop-in-canvas">3. Option B only: approve the stop in Canvas</h2>
 <p>With Option A your agent already did steps 3 and 4 on its own: skip to the end. Canvas's triage note
@@ -1638,6 +1636,12 @@ makes it ask before it stops anything, so with Option B you approve it:</p>
 <ol>
 <li>
 <p>In the Canvas chat where you sent the 2.4 prompt, wait for its report.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/11-lights-evidence.png" data-desc-position="bottom"><img alt="11-lights-evidence" loading="lazy" src="../../img/11-lights-evidence.png"></a></p>
+<p><em>The report for a seat whose source is port-scanning the Employee Intranet host (T1-A): (1) STATUS issue,
+the alert raised with signal_issue, and stop_my_lane not run yet, (2) the evidence: the cause from the
+firewall events, the 5- and 60-minute pattern, severity from business criticality and the on-call policy,
+and what it did not rule out, (3) Canvas asks before it stops anything. Your seat's attack may look
+different; the shape of the report is the same.</em></p>
 </li>
 <li>
 <p>When Canvas asks <em>"Approve stop_my_lane for 10.106.10.1xx?"</em>, check the IP is yours and reply:</p>
