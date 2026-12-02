@@ -54,7 +54,7 @@ person adds their own credential, which stays private.
 
     ![02c-studio-lab-tools-tenant](../img/02c-studio-lab-tools-tenant.png){ loading=lazy }
 
-    *(1) Custom integrations: Tenant, (2) Lab Tools Production, (3) Configure.*
+    *(1) Custom integrations: Tenant, (2) Lab Tools Production, (3) the status: open the card's ⋯ menu or select **Configure** to add your token. Once saved it reads Configured, as here.*
 
 3. Paste your **seat token** from the seat card and select **Save**.
 
@@ -72,15 +72,15 @@ person adds their own credential, which stays private.
 
 Then check Canvas can use it:
 
-1. Go back to **Home → Integrations**. One list holds the Cisco integrations Canvas already uses (chip
-   **Cisco**: Cisco Meraki, Cisco Firewall Manager, Cisco Secure Access and others) and your organization's
-   own (chip **Custom**). Leave every switch on.
+1. Go back to **Home → Integrations**. One list holds the Cisco integrations Canvas already uses (Cisco
+   Meraki, Cisco Firewall Manager, Cisco Secure Access and others, each tagged **Cisco** next to its name)
+   and your organization's own (tagged **Custom**). Leave every **Enabled for me** switch on.
 
     ![02-canvas-integrations-default](../img/02-canvas-integrations-default.png){ loading=lazy }
 
-    *(1) Integrations in the left rail, (2) the Cisco integrations Canvas uses for multi-domain troubleshooting, (3) their switches: leave them on, (4) the list view shows each integration's status.*
+    *(1) Integrations in the left rail, (2) the Cisco integrations Canvas uses for multi-domain troubleshooting, each tagged Cisco, (3) their Enabled for me switches: leave them on, (4) the list view, which shows each integration's status and your credential.*
 
-2. Set the filter to **Custom** and switch to the list view (top right). **Lab Tools Production** (chip **Custom**) shows **Catalog ready**,
+2. Set the filter to **Custom** and switch to the list view (top right). **Lab Tools Production** (tagged **Custom**) shows **Catalog ready**,
    **Your credential: Saved** (you added it in Studio) and **Enabled for me** on. There is nothing to change
    here.
 

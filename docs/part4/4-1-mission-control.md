@@ -135,12 +135,12 @@ When the build finishes, the app opens in **Preview** on the right.
 
 ![The finished app: header, card state and response times](../img/28b-app-built.png)
 
-1. Your app's name, with your seat.
-2. **Header**: your seat, the service you protect, your watch source, your card state and when it last
-   refreshed.
-3. **Replay the night** (step 5).
+1. **Header**: your seat, the service you protect and your watch source, with when it last refreshed.
+2. Your card state.
+3. **Refresh** and **Replay the night** (step 5).
 4. **Response times**: Time to detect, Time to contain and Time to resolve, or *not yet*.
-5. **Install** adds the app to your **Apps** menu (see the tip below).
+
+**Install** (top right of the builder) adds the app to your **Apps** menu (see the tip below).
 
 !!! tip "Install it to keep it"
     **Install** opens a dialog: set **App name** to `<your seat> Mission Control` and select **Install**. After a
@@ -179,7 +179,7 @@ Scroll down:
 - [ ] (1) **Recent changes** in the last 24 hours. (2) **same segment** marks a change on your service's
       segment: the first place to look when something breaks.
 
-<!-- SHOT 28n-app-wan.png: section E with a real WAN Watch night (usage chart with budget line, QoS marker, proof window; four response-time tiles). Needs a rebuilt app on node2 after deploy. -->
+![WAN Watch: Branch-1 WAN in the app](../img/28n-app-wan.png)
 
 - [ ] **WAN Watch: Branch-1 WAN**: your second agent's night. (1) The card state and budget, (2) Time to
       detect, Time to QoS, Time to resolve and QoS to proof for its latest run (the scheduled runs of 3.3, not
@@ -240,8 +240,8 @@ Playback makes no calls to the lab. Nothing changes until you select **Run it li
 
     ![Your agent handled it](../img/28j-replay-resolved.png)
 
-- [ ] (1) **Response times** fill in. In this run, started from **Test**: 3:45 to detect, 0:07 to contain,
-      4:08 to resolve. From a schedule, time to detect includes the wait for the slot.
+- [ ] (1) **Response times** fill in. In this run, from a schedule: 11:50 to detect (it includes the wait
+      for the slot), 0:05 to contain, 12:22 to resolve. Run from the **Test** tab, detect takes a few minutes.
 - [ ] (2) The **Timeline** shows each step, with your agent's alert in its own words and its ticket notes.
 
 ![My group after the run](../img/28m-app-group.png)

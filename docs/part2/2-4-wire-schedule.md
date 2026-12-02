@@ -91,7 +91,7 @@ in 2.1.
 
     ![24f-refine-done](../img/24f-refine-done.png){ loading=lazy }
 
-    *Path A after the refine: (1) the version went up (here v4), (2) the authorized operations: signal_issue, get_light_status and clear_issue now go through My Lab Tools - REST, everything else through Lab Tools Production, plus PseudoCo Service Desk and Open-Meteo, (3) MCP servers: the Cisco ones (Path B adds one `byo-` entry here for My Lab Tools - MCP), (4) API integrations: all four, (5) Schedule is greyed until you rerun a test.*
+    *After a refine: (1) Studio's summary: Ready to test, with the new description, (2) the Instructions now carry your change, (3) the REST/API execution bindings: which connection each operation uses. Scroll down for the authorized operations: with Path A, signal_issue, get_light_status and clear_issue go through My Lab Tools - REST, the rest through Lab Tools Production, PseudoCo Service Desk and Open-Meteo.*
 
 - [ ] Studio's summary names your integration. **API integrations** lists **Lab Tools Production**,
       **PseudoCo Service Desk**, **Open-Meteo Weather Forecast** and, for Path A, **My Lab Tools - REST**. For Path B, **MCP servers** shows one `byo-` entry (MCP

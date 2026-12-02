@@ -62,7 +62,7 @@ uses the **same seat token** and the same pattern as in 1.1.
 
     ![44-canvas-wan-usage](../img/44-canvas-wan-usage.png){ loading=lazy }
 
-    *(1) your watch scope: source IP, WAN path, not marked (the budget is in the first line), (2) the settled 5-minute window: 1.317 Mbps, about 32% over the 1.0 Mbps budget, (3) the source: Cisco Secure Network Analytics, flows from the SD-WAN edges, (4) Canvas made no changes: it asks before applying QoS. Your Studio agent will not ask.*
+    *(1) your watch scope: seat, source IP, WAN path, budget and whether QoS is on, (2) the 5-minute window that leaves out the last 3 minutes, with its Mbps against the 1.0 Mbps budget and the source, Cisco Secure Network Analytics. Here it is flagged partial: the traffic had only just started, so it is not proof yet. (3) Canvas changed nothing, and it would ask before applying QoS. Your Studio agent will not ask.*
 
 - [ ] Canvas names your seat, your source IP and a budget of **1.0 Mbps**.
 - [ ] It quotes a window, a rate in Mbps and the source **Cisco Secure Network Analytics**.

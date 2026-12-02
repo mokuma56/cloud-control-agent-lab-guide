@@ -163,8 +163,7 @@ scenario**, compare, then clear both boxes for the next test.
 
 ![46-wan-agent-test1](../img/46-wan-agent-test1.png){ loading=lazy }
 
-*Test 1: (1) STATUS issue, QoS applied, recovery not proven yet, (2) the evidence is a settled Secure Network
-Analytics window over the 1.0 Mbps budget, (3) **Schedule** is unlocked once the tests pass.*
+*Test 1: (1) STATUS issue: over budget, so it raised the alert and applied QoS once, recovery not proven yet, (2) what it measured (a settled Secure Network Analytics window over the 1.0 Mbps budget) and the branch ticket it moved to in progress, (3) **Schedule** unlocks once the tests pass.*
 
 !!! note "It says *unconfirmed*?"
     If a test or run lands on a window in which your traffic started, stopped or was re-marked, the agent reports

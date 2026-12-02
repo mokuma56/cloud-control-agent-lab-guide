@@ -42,7 +42,7 @@ night shift runs twice:
 
     ![48-wall-wan-states](../img/48-wall-wan-states.png){ loading=lazy }
 
-    *(1) amber: over budget, no agent has reported it yet, (2) red: the agent raised its WAN alert, (3) striped: QoS applied, verifying, (4) green: resolved, (5) the room gauge falls as seats are fixed.*
+    *(1) amber: over budget, no agent has reported it yet, (2) red: the agent raised its WAN alert, (3) striped: QoS applied, verifying, (4) green: resolved, (5) the legend.*
 
 4. In **Studio → Manage → Applications → Branch WAN Watch → View runs**, open the run. The report says
    STATUS **issue**, names the over-budget window and its source, and gives NEXT STEP *re-check after the

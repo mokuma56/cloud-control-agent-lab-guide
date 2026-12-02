@@ -114,7 +114,7 @@ Open **My tickets** and select the Lights Out ticket. Read it as the day shift w
 
 ![33-my-tickets-caller-handover](../img/33-my-tickets-caller-handover.png){ loading=lazy }
 
-*A Lights Out handover: (1) the payroll team's ticket, which your agent worked instead of opening its own, (2) P2 and (3) Security Operations, set before it raised the alert, (4) what was stopped and how it was verified, (5) the plain-language answer to the caller. This one is already closed by the caller.*
+*A Lights Out handover: (1) the payroll team's ticket, which your agent worked instead of opening its own, (2) P2 and (3) Security Operations, set before it raised the alert, (4) the close notes: what was stopped and how it was verified. Below them, one work note per action, newest first. Resolved, not closed: Confirm and close is yours, as the caller.*
 
 You are the caller now. If the handover is good enough, select **Confirm and close**. If not, select
 **Reopen** and say what is missing: your agent reads that comment on its next run.
@@ -146,7 +146,7 @@ Canvas calls `stop_my_lane`. Only your lane stops; your tile shows **Stopped · 
 
 ![12-lights-approve](../img/12-lights-approve.png){ loading=lazy }
 
-*(1) signal_issue raised the alert (red tile), (2) the agent asks before stop_my_lane, (3) the human approval.*
+*(1) Your approval, (2) Canvas calls stop_my_lane for your own source only, (3) it keeps the alert open until the 5-minute window is quiet: that is step 4.*
 
 
 ## 4. Option B only: verify, clear and resolve the ticket
@@ -168,7 +168,7 @@ with the check, a comment for the caller, and state resolved with a close code a
 
     ![13-lights-healthy](../img/13-lights-healthy.png){ loading=lazy }
 
-    *After the stop: (1) STATUS healthy, (2) the light is cleared and only this seat's source was affected.*
+    *After the stop: (1) STATUS healthy, (2) the light is cleared, (3) the caller's ticket gets a work note, a plain-language comment and is resolved (the caller closes it).*
 
 !!! success "What you just did"
     An agent you described in plain words ran on its own, used Cisco telemetry and your own integration
