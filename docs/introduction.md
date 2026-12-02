@@ -225,7 +225,12 @@ The Service Desk operations your agent can call are in the [Lab Tools reference]
 
 ## The room wall
 
-There are no lights on the tables. Instead, the room screen shows the **Night Watch wall**: all 30 seats,
+There are no lights on the tables. Instead, the room screen shows the **room wall**. It has two modes: the
+proctor switches it from **Night Watch** (Parts 1 and 2) to **WAN Watch** (Part 3).
+
+### Night Watch
+
+In Night Watch the wall shows all 30 seats,
 one column per table, headed by the service that table protects. Your seat ID is `T<table>-<letter>`,
 for example **T3-C** is table 3, seat C. The small colored dot on your tile matches your seat card.
 
@@ -244,3 +249,22 @@ for example **T3-C** is table 3, seat C. The small colored dot on your tile matc
 
 When every open seat at a table is resolved, **ALL CLEAR** pops up over that table for a few seconds. It is not a race: agents run at different
 times, so tiles change at different times.
+
+### WAN Watch
+
+In Part 3 the same wall follows the branch SD-WAN link instead: each seat's bulk traffic against its 1 Mbps
+budget, and the link's total against the room's budget.
+
+![48-wall-wan-states](img/48-wall-wan-states.png){ loading=lazy }
+
+*WAN Watch: (1) amber: over budget, no agent has reported it yet, (2) red: the WAN agent raised its alert, (3) striped: QoS applied, verifying, (4) green: resolved, (5) the legend.*
+
+| Your tile | Means | Who changes it |
+| --- | --- | --- |
+| Grey, **Quiet** | Your seat's WAN traffic has not started yet | the proctor starts one group at a time |
+| Amber, **Over budget** | Your seat sends more than its budget and no agent has reported it yet | - |
+| Red, **Alert** | Your WAN agent called `signal_issue` | your agent |
+| Red stripes, **QoS applied** | Your agent called `apply_my_qos`; the proof arrives about 8 minutes later | your agent |
+| Green, **Resolved ✓** | A window after the QoS change shows you under budget, and your agent cleared the alert | your agent |
+
+The link chart and the full wall are in [3.1](part3/3-1-connect-wan-tools.md).

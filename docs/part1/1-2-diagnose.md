@@ -8,17 +8,17 @@
 > "Since a few minutes ago, people plugged into the branch switch get a network link but no IP
 > address. Wi-Fi is fine." - Branch office manager
 
-## Climb the prompt ladder
+## Run the four prompt tests
 
 Work in your Canvas thread. Send one prompt at a time and read the answer before the next. Canvas
 shows its plan and the commands it runs; open them to see which Cisco integration it used.
 
-!!! tip "Use the rungs as written"
-    Each rung names the system and the data to read. A short prompt of your own ("use live data") lets
+!!! tip "Use the tests as written"
+    Each test names the system and the data to read. A short prompt of your own ("use live data") lets
     Canvas guess, and it may pick another platform it can reach, such as Nexus Dashboard or Intersight.
-    If its plan shows anything other than Meraki, send Rung 2 as written.
+    If its plan shows anything other than Meraki, send Test 2 as written.
 
-=== "Rung 1: symptom"
+=== "Test 1: symptom"
 
     ```text
     Wired users on the USC-Engineering Meraki Cloud Fabric (SITE-105) leaf access ports get link but
@@ -26,9 +26,9 @@ shows its plan and the commands it runs; open them to see which Cisco integratio
     ```
 
     Canvas picks the Meraki Cloud Fabric and often already reads the change log. Open its plan and note
-    which data it chose. The next rungs make it show and source that data.
+    which data it chose. The next tests make it show and source that data.
 
-=== "Rung 2: correlate"
+=== "Test 2: correlate"
 
     ```text
     Check the Meraki org USC-Engineering: switch port configuration and status on Leaf1 and Leaf2,
@@ -37,14 +37,14 @@ shows its plan and the commands it runs; open them to see which Cisco integratio
 
     Canvas starts reading real data: port settings, the change log, clients per port.
 
-=== "Rung 3: root cause with evidence"
+=== "Test 3: root cause with evidence"
 
     ```text
     What is the single most likely root cause? Give the evidence, and name the Cisco source
     (product and object) for each piece.
     ```
 
-=== "Rung 4: proposed fix"
+=== "Test 4: proposed fix"
 
     ```text
     Propose the fix and how to verify it. Do not make any change.
@@ -62,11 +62,11 @@ shows its plan and the commands it runs; open them to see which Cisco integratio
 
     ![04b-fault-cause](../img/04b-fault-cause.png){ loading=lazy }
 
-    *A good rung 3 answer: (1) the root cause ties the Leaf1 port change to a time, (2) the Meraki change log shows ports 1 and 3 changed from VLAN 1 to 999.*
+    *A good test 3 answer: (1) the root cause ties the Leaf1 port change to a time, (2) the Meraki change log shows ports 1 and 3 changed from VLAN 1 to 999.*
 
     ![06-fault-nextstep](../img/06-fault-nextstep.png){ loading=lazy }
 
-    *A good rung 4 answer: (1) a concrete fix that makes Leaf1 match Leaf2, then how to verify it, (2) no change made.*
+    *A good test 4 answer: (1) a concrete fix that makes Leaf1 match Leaf2, then how to verify it, (2) no change made.*
 
 
 
@@ -79,7 +79,7 @@ changing anything.
 
 **What you learned:**
 
-- **Specific prompts get specific evidence.** Each rung asked for one more thing (real data, a
+- **Specific prompts get specific evidence.** Each test asked for one more thing (real data, a
   comparison, sources, a fix), and the answer moved from possibilities to a cause you can check.
 - **Ask for sources and say "do not change".** You can verify an answer with named sources, and an
   assistant that only proposes is safe to use on production.
