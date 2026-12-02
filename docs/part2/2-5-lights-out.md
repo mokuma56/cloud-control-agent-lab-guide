@@ -124,10 +124,6 @@ You are the caller now. If the handover is good enough, select **Confirm and clo
     really gone, so the PseudoCo Service Desk API does not offer it to the agent at all. The limit is in
     the system, not only in the prompt.
 
-    ![11-lights-evidence](../img/11-lights-evidence.png){ loading=lazy }
-
-    *Evidence for a web attack seat (T3-C): (1) Secure Firewall events and IPS signatures from get_my_security_events. This run is from Option B, so (2) NEXT STEP waits for approval.*
-
 
 ## 3. Option B only: approve the stop in Canvas
 
@@ -135,6 +131,14 @@ With Option A your agent already did steps 3 and 4 on its own: skip to the end. 
 makes it ask before it stops anything, so with Option B you approve it:
 
 1. In the Canvas chat where you sent the 2.4 prompt, wait for its report.
+
+    ![11-lights-evidence](../img/11-lights-evidence.png){ loading=lazy }
+
+    *The report for a seat whose source is port-scanning the Employee Intranet host (T1-A): (1) STATUS issue,
+    the alert raised with signal_issue, and stop_my_lane not run yet, (2) the evidence: the cause from the
+    firewall events, the 5- and 60-minute pattern, severity from business criticality and the on-call policy,
+    and what it did not rule out, (3) Canvas asks before it stops anything. Your seat's attack may look
+    different; the shape of the report is the same.*
 
 2. When Canvas asks *"Approve stop_my_lane for 10.106.10.1xx?"*, check the IP is yours and reply:
 
