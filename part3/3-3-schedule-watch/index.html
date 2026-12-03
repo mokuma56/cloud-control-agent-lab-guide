@@ -1643,6 +1643,9 @@ the change, (4) you are the caller: <strong>Confirm and close</strong>, or <stro
 <p>Open run 2's report. If it says <code>window_after_qos</code> was <strong>false</strong>, run 2 came too early: schedule one more
 run 10 minutes later. Your agent does not apply QoS again, it waits for the proof. That is the behaviour you
 tested in 3.2, Test 2.</p>
+<p>If the report shows the proof (<code>window_after_qos</code> <strong>true</strong>, under budget) but says a tool <em>failed with
+[AIGW-60008]</em> and nothing was cleared, one call did not get through Cloud Control's agent gateway on that run.
+Your agent was right to stop. Schedule one more run: it finishes the job.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">What QoS really did</p>

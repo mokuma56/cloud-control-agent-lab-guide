@@ -1720,6 +1720,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-run-says-a-tool-failed-with-aigw-60008-and-nothing-was-cleared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A run says a tool "failed with [AIGW-60008]" and nothing was cleared
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#restart-my-wan-test-returns-409" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1883,6 +1894,12 @@ traffic, or after a proctor reset or a lab server restart (both clear it). The N
 <code>apply_my_qos</code>: the window it read is from before the change. <code>window_partial: true</code> means the window is not
 settled. Either way the agent is right to wait. Schedule one more run at least 10 minutes later. Do not apply QoS
 again: it does not speed up the proof.</p>
+<h2 id="a-run-says-a-tool-failed-with-aigw-60008-and-nothing-was-cleared">A run says a tool "failed with [AIGW-60008]" and nothing was cleared</h2>
+<p><code>AIGW-60008</code> (<em>downstream MCP failure</em>) means one tool call did not get through Cloud Control's agent gateway on
+that run. It is not your agent or your seat: the lab server was fine. A careful agent stops when it cannot confirm
+the state, so it cleared nothing and left the ticket as it was. That is the right answer. Schedule (or run) it <strong>once
+more</strong>: the next run makes the same checks and finishes the job. <code>get_my_wan_usage</code> also reports your WAN alert
+(<code>alert.open</code>), so one failed <code>get_light_status</code> call no longer leaves the agent unsure.</p>
 <h2 id="restart-my-wan-test-returns-409">"Restart my WAN test" returns 409</h2>
 <p>The reply says the room is not in WAN Watch yet. Wait for the proctor to switch the room (start of Part 3). If the
 room is in WAN Watch and it still fails, ask a proctor: they can remove your QoS and restart your seat's traffic
