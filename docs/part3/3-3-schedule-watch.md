@@ -7,7 +7,7 @@
 
 ## Why two runs
 
-Studio schedules agents **Hourly, Daily or Weekly**, and the proof of a QoS change arrives about 8 minutes
+Studio schedules agents **Hourly, Daily or Weekly**, and the proof of a QoS change arrives about 10 minutes
 after it. One run cannot do both: it would have to wait, and an agent run is not meant to wait. So the
 night shift runs twice:
 
@@ -18,8 +18,9 @@ night shift runs twice:
 
 ## Run 1: detect and apply
 
-1. **Note the time now.** You restarted your WAN test at the end of 3.2, and the usage needs about 8 minutes
-   to show you over budget again. Pick the **next 5-minute slot at least 10 minutes away**. For example: it
+1. **Note the time now.** You restarted your WAN test at the end of 3.2, and the usage needs about 10 minutes
+   to show you over budget again (your tile counts down: **reading in m:ss**). Pick the **next 5-minute slot
+   at least 10 minutes away**. For example: it
    is 4:07, choose 4:20.
 2. Select **Schedule**: top right of the builder, or open **Studio → Manage → Applications → Branch WAN
    Watch**. In **Schedule Agent**:

@@ -149,7 +149,7 @@ traffic, or after a proctor reset or a lab server restart (both clear it). The N
 
 ## My WAN tile stays striped (QoS applied) after my second run
 
-Open the run's report. `window_after_qos: false` means the run came less than about 8 minutes after
+Open the run's report. `window_after_qos: false` means the run came less than about 10 minutes after
 `apply_my_qos`: the window it read is from before the change. `window_partial: true` means the window is not
 settled. Either way the agent is right to wait. Schedule one more run at least 10 minutes later. Do not apply QoS
 again: it does not speed up the proof.
@@ -162,5 +162,6 @@ from the Proctor Console.
 
 ## get_my_wan_usage says "no data yet" or window_partial
 
-Your seat's WAN traffic started, or your QoS changed, less than about 8 minutes ago. Flow records land about 3
-minutes late and the window is 5 minutes long. Wait and ask again; nothing is wrong.
+Your seat's WAN traffic started, or your QoS changed, less than about 10 minutes ago. Flow records land about 3
+minutes late and the window is 5 minutes long. The reply's `full_reading_at` (and your tile's **reading in m:ss**
+on the wall) says when the first full reading is in: ask again after that; nothing is wrong.

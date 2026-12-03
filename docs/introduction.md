@@ -263,8 +263,9 @@ budget, and the link's total against the room's budget.
 | --- | --- | --- |
 | Grey, **Quiet** | Your seat's WAN traffic has not started yet | the proctor starts one group at a time |
 | Amber, **Over budget** | Your seat sends more than its budget and no agent has reported it yet | - |
+| Dashed outline, **reading in m:ss** | Your traffic is running; the first full usage reading is not in yet | - |
 | Red, **Alert** | Your WAN agent called `signal_issue` | your agent |
-| Red stripes, **QoS applied** | Your agent called `apply_my_qos`; the proof arrives about 8 minutes later | your agent |
+| Red stripes, **QoS applied** | Your agent called `apply_my_qos`; the proof arrives about 10 minutes later | your agent |
 | Green, **Resolved ✓** | A window after the QoS change shows you under budget, and your agent cleared the alert | your agent |
 
 The link chart and the full wall are in [3.1](part3/3-1-connect-wan-tools.md).

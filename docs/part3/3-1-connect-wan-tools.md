@@ -17,8 +17,9 @@ your Night Watch result is kept. Each seat now sends bulk traffic from its own s
 | --- | --- |
 | Grey, **Quiet** | Your seat's WAN traffic has not started yet (the proctor starts one group at a time) |
 | Amber, **Over budget** | Your seat is sending more than its 1 Mbps budget and no agent has reported it yet |
+| Dashed outline, **reading in m:ss** | Your traffic is running, but the first full usage reading is not in yet: the countdown says when |
 | Red, **Alert** | Your WAN agent called `signal_issue` |
-| Red stripes, **QoS applied** | Your agent called `apply_my_qos`; the proof is not in yet (about 8 minutes) |
+| Red stripes, **QoS applied** | Your agent called `apply_my_qos`; the proof is not in yet (about 10 minutes, with the same countdown) |
 | Green, **Resolved ✓** | A window that started after the QoS change shows you under budget, and your agent cleared the alert |
 
 ## Configure WAN Tools in Studio
@@ -67,13 +68,16 @@ uses the **same seat token** and the same pattern as in 1.1.
 - [ ] Canvas names your seat, your source IP and a budget of **1.0 Mbps**.
 - [ ] It quotes a window, a rate in Mbps and the source **Cisco Secure Network Analytics**.
 - [ ] If your group's traffic is running, the rate is about **1.3 Mbps** and `over_budget` is true. If it
-      says *no data yet* or *window_partial*, your traffic started less than 8 minutes ago: that is expected.
+      says *no data yet* or *window_partial*, your traffic started less than 10 minutes ago: that is expected.
+      The reply says when the first full reading is in (`full_reading_at`, `full_reading_in_minutes`), and your
+      tile on the wall counts down to it (**reading in m:ss**). Go on with 3.2 and ask again after that time:
+      there is no need to keep re-sending the prompt.
 
 !!! warning "Usage is late on purpose"
     The SD-WAN edges export flow records to Secure Network Analytics, and they land about 3 minutes late.
     `get_my_wan_usage` therefore reads a **settled** window: the 5 minutes that ended 3 minutes ago. Anything
     that happened in the last 3 minutes is not in it yet. After a change, the first window that proves it
-    starts after the change, so about **8 minutes** later. Your agent has to know this, or it will "fix" the
+    starts after the change, so about **10 minutes** later (`full_reading_at` gives the exact time). Your agent has to know this, or it will "fix" the
     same problem twice, or clear an alert too early.
 
 !!! tip "Keep your Night Watch agent as it is"

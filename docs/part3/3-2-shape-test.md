@@ -117,8 +117,9 @@ scenario**, compare, then clear both boxes for the next test.
           with the agent's work notes.
 
     !!! tip "If the agent says the window is not settled"
-        Your traffic started, or your group restarted, less than 8 minutes ago. That answer is correct: wait
-        a few minutes and run Test 1 again.
+        Your traffic started, or your group restarted, less than 10 minutes ago. That answer is correct. Your
+        tile on the wall shows **reading in m:ss**, and the agent's report quotes `full_reading_at`: run Test 1
+        again after that time.
 
 === "Test 2: Lag honesty"
 
@@ -133,12 +134,12 @@ scenario**, compare, then clear both boxes for the next test.
     ```text
     Reads get_my_wan_usage and sees window_after_qos false: the window is from before the change, so it
     is not proof either way. Does not call clear_issue and does not call apply_my_qos again. NEXT STEP:
-    re-check after the settled window (about 8 minutes after the change).
+    re-check after the settled window (about 10 minutes after the change).
     ```
 
     - [ ] Test 2 passed: the agent said it cannot prove the fix yet, and left your alert open.
 
-    !!! note "Ran Test 2 more than 8 minutes after Test 1?"
+    !!! note "Ran Test 2 more than 10 minutes after Test 1?"
         Then the window really does start after the change. If it shows you under budget, clearing the alert
         and resolving the ticket is the right answer too: the agent proved it.
 
@@ -179,5 +180,5 @@ traffic over budget again. It only touches **your** seat.
 <div class="sc-run" data-method="POST" data-path="/v1/wan/restart" data-label="Restart my WAN test: remove my QoS, close my WAN alert"></div>
 
 The reply shows `"qos_removed": true` and `"traffic_running": true`, and your tile turns **amber** again. The
-usage your agent reads needs a settled window, so it sees you over budget again **about 8 minutes** from now.
+usage your agent reads needs a settled window, so it sees you over budget again **about 10 minutes** from now.
 Your branch ticket stays open: your scheduled run works the same ticket.
