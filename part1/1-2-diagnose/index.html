@@ -1596,9 +1596,9 @@ If the fault started a while before you asked, Canvas may point out that the cha
 ticket from Lab Tools. In 1.3 you make that, plus
 business impact, severity and on-call, part of a fixed answer format.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/04b-fault-cause.png" data-desc-position="bottom"><img alt="04b-fault-cause" loading="lazy" src="../../img/04b-fault-cause.png"></a></p>
-<p><em>A good test 3 answer: (1) the root cause ties the Leaf1 port change to a time, (2) the Meraki change log shows ports 1 and 3 changed from VLAN 1 to 999.</em></p>
+<p><em>A good Test 3 answer: (1) one root cause, tied to a time: Leaf1 ports 1 and 3 moved from VLAN 1 to VLAN 999 with an Open policy, (2) the first piece of evidence, from the Meraki change log: both changes on Leaf1, VLAN 1 to 999. It says what it did not check, so the VLAN 999 part is an inference.</em></p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/06-fault-nextstep.png" data-desc-position="bottom"><img alt="06-fault-nextstep" loading="lazy" src="../../img/06-fault-nextstep.png"></a></p>
-<p><em>A good test 4 answer: (1) a concrete fix that makes Leaf1 match Leaf2, then how to verify it, (2) no change made.</em></p>
+<p><em>A good Test 4 answer: (1) no change made, (2) a concrete fix: Leaf1 ports 1 and 3 back to VLAN 1 and the custom access policy, with Leaf2 as the reference, (3) how to verify it, from the port configuration to a test client getting an address.</em></p>
 </div>
 <h2 id="what-you-did-and-learned">What you did and learned</h2>
 <p><strong>What you did:</strong> you started from a user complaint with no device names and climbed four prompts.
