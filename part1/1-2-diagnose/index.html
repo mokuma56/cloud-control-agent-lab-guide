@@ -1559,12 +1559,20 @@ no IP address, starting recently. What could cause this?
 </ul>
 <p>Either way, send Test 2 next. It names the system and the data to read, so it also answers Canvas's question
 if it asked one.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/04a-test1-symptom.png" data-desc-position="bottom"><img alt="04a-test1-symptom" loading="lazy" src="../../img/04a-test1-symptom.png"></a></p>
+<p><em>A typical Test 1 answer: (1) Canvas says it has not looked at live data yet, (2) a ranked list of possible
+causes, from DHCP to port policy. Nothing is wrong: the prompt asked what <strong>could</strong> cause it.</em></p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>Check the Meraki org USC-Engineering: switch port configuration and status on Leaf1 and Leaf2,
 the configuration change log for the last 2 hours, DHCP and client events. Compare Leaf1 to Leaf2.
 </code></pre></div>
 <p>Canvas starts reading real data: port settings, the change log, clients per port.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/04a2-test2-correlate.png" data-desc-position="bottom"><img alt="04a2-test2-correlate" loading="lazy" src="../../img/04a2-test2-correlate.png"></a></p>
+<p><em>A typical Test 2 answer: (1) its plan: find the org and both leaves, read ports, the change log and events,
+then compare, (2) its first conclusion: a recent change on Leaf1 ports 1 and 3, (3) the change log: both ports
+moved from VLAN 1 with the custom access policy to VLAN 999, Open. It may also say it could not read DHCP or
+client events: that is fine, Test 3 asks for the single root cause.</em></p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>What is the single most likely root cause? Give the evidence, and name the Cisco source
