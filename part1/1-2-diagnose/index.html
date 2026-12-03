@@ -1550,8 +1550,15 @@ If its plan shows anything other than Meraki, send Test 2 as written.</p>
 <div class="highlight"><pre><span></span><code>Wired users on the USC-Engineering Meraki Cloud Fabric (SITE-105) leaf access ports get link but
 no IP address, starting recently. What could cause this?
 </code></pre></div>
-<p>Canvas picks the Meraki Cloud Fabric and often already reads the change log. Open its plan and note
-which data it chose. The next tests make it show and source that data.</p>
+<p>This prompt only describes the symptom, so the answer varies, and both kinds are expected:</p>
+<ul>
+<li><strong>A list of possible causes</strong> (DHCP, access policy, VLAN, fabric health) with no live data, often
+  ending with a question about which platform manages the site. Canvas answered from general knowledge.</li>
+<li><strong>A first look at real data:</strong> Canvas picks the Meraki Cloud Fabric and may already read the change log.
+  Open its plan and note which data it chose.</li>
+</ul>
+<p>Either way, send Test 2 next. It names the system and the data to read, so it also answers Canvas's question
+if it asked one.</p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>Check the Meraki org USC-Engineering: switch port configuration and status on Leaf1 and Leaf2,
