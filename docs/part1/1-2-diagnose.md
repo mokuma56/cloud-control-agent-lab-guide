@@ -25,8 +25,14 @@ shows its plan and the commands it runs; open them to see which Cisco integratio
     no IP address, starting recently. What could cause this?
     ```
 
-    Canvas picks the Meraki Cloud Fabric and often already reads the change log. Open its plan and note
-    which data it chose. The next tests make it show and source that data.
+    This prompt only describes the symptom, so the answer varies, and both kinds are expected:
+
+    - **A list of possible causes** (DHCP, access policy, VLAN, fabric health) with no live data, often
+      ending with a question about which platform manages the site. Canvas answered from general knowledge.
+    - **A first look at real data:** Canvas picks the Meraki Cloud Fabric and may already read the change log.
+      Open its plan and note which data it chose.
+
+    Either way, do not answer its question: send Test 2, which names the system and the data to read.
 
 === "Test 2: correlate"
 
