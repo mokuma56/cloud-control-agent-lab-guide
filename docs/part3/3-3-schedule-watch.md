@@ -90,6 +90,10 @@ night shift runs twice:
     run 10 minutes later. Your agent does not apply QoS again, it waits for the proof. That is the behaviour you
     tested in 3.2, Test 2.
 
+    If the report shows the proof (`window_after_qos` **true**, under budget) but says a tool *failed with
+    [AIGW-60008]* and nothing was cleared, one call did not get through Cloud Control's agent gateway on that run.
+    Your agent was right to stop. Schedule one more run: it finishes the job.
+
 !!! info "What QoS really did"
     `apply_my_qos` changed nothing in SD-WAN Manager. Before the session, the lab team deployed one QoS policy on
     the data center edge: traffic marked **CS1** goes into the Bulk class, and the Bulk class is policed. Your

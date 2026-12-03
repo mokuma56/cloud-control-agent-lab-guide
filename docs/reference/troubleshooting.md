@@ -154,6 +154,14 @@ Open the run's report. `window_after_qos: false` means the run came less than ab
 settled. Either way the agent is right to wait. Schedule one more run at least 10 minutes later. Do not apply QoS
 again: it does not speed up the proof.
 
+## A run says a tool "failed with [AIGW-60008]" and nothing was cleared
+
+`AIGW-60008` (*downstream MCP failure*) means one tool call did not get through Cloud Control's agent gateway on
+that run. It is not your agent or your seat: the lab server was fine. A careful agent stops when it cannot confirm
+the state, so it cleared nothing and left the ticket as it was. That is the right answer. Schedule (or run) it **once
+more**: the next run makes the same checks and finishes the job. `get_my_wan_usage` also reports your WAN alert
+(`alert.open`), so one failed `get_light_status` call no longer leaves the agent unsure.
+
 ## "Restart my WAN test" returns 409
 
 The reply says the room is not in WAN Watch yet. Wait for the proctor to switch the room (start of Part 3). If the
