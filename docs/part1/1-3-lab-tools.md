@@ -64,7 +64,7 @@ Good enough when **all four** are true:
 
     ![05-fault-evidence](../img/05-fault-evidence.png){ loading=lazy }
 
-    *Lab Tools in the evidence: (1) the change calendar, (2) business services and their criticality, (3) SaaS status ruled out.*
+    *A lab seat's answer in the fixed format: (1) CAUSE names the change ticket and matches it to the Meraki change log, (2) the change calendar: the only change in the window, (3) business services: critical and inside business hours, (4) SaaS status: a provider outage ruled out, (5) on-call and the wake-up policy.*
 
 
 !!! question "The judgment call"
