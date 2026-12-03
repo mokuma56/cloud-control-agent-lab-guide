@@ -28,8 +28,12 @@ night shift runs twice:
     - **Local run time**: the slot from step 1.
     - **Max runs**: `1` (the dialog starts at 5).
     - **Trigger prompt**: keep Studio's text. If the box is empty (it is when you schedule from Manage),
-      type: `Run the Branch WAN Watch check now: check my seat's WAN usage against its budget and act on
-      what you find, following your instructions.`
+      paste:
+
+        ```text
+        Run the Branch WAN Watch check now: check my seat's WAN usage against its budget and act on what you find, following your instructions.
+        ```
+
     - Select **Schedule**. Saving takes up to half a minute.
 
     The dialog is the same as in 2.4.

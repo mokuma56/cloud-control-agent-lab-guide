@@ -207,8 +207,12 @@ undetected). Your agent turns it red when it finds it.
           time zone; Studio converts it to UTC.
         - **Max runs**: `1`. One run is all you need, and the schedule stops by itself.
         - **Trigger prompt**: the message your agent receives when the schedule fires. If the box is
-          empty, type: `Run the night-watch review now: check my watch source and act on what you find,
-          following your instructions.`
+          empty, paste:
+
+            ```text
+            Run the night-watch review now: check my watch source and act on what you find, following your instructions.
+            ```
+
         - Select **Schedule**.
 
         ![18b-schedule-dialog](../img/18b-schedule-dialog.png){ loading=lazy }
