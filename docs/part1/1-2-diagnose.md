@@ -35,6 +35,11 @@ shows its plan and the commands it runs; open them to see which Cisco integratio
     Either way, send Test 2 next. It names the system and the data to read, so it also answers Canvas's question
     if it asked one.
 
+    ![04a-test1-symptom](../img/04a-test1-symptom.png){ loading=lazy }
+
+    *A typical Test 1 answer: (1) Canvas says it has not looked at live data yet, (2) a ranked list of possible
+    causes, from DHCP to port policy. Nothing is wrong: the prompt asked what **could** cause it.*
+
 === "Test 2: correlate"
 
     ```text
@@ -43,6 +48,13 @@ shows its plan and the commands it runs; open them to see which Cisco integratio
     ```
 
     Canvas starts reading real data: port settings, the change log, clients per port.
+
+    ![04a2-test2-correlate](../img/04a2-test2-correlate.png){ loading=lazy }
+
+    *A typical Test 2 answer: (1) its plan: find the org and both leaves, read ports, the change log and events,
+    then compare, (2) its first conclusion: a recent change on Leaf1 ports 1 and 3, (3) the change log: both ports
+    moved from VLAN 1 with the custom access policy to VLAN 999, Open. It may also say it could not read DHCP or
+    client events: that is fine, Test 3 asks for the single root cause.*
 
 === "Test 3: root cause with evidence"
 
