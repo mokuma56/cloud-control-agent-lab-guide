@@ -81,11 +81,11 @@ shows its plan and the commands it runs; open them to see which Cisco integratio
 
     ![04b-fault-cause](../img/04b-fault-cause.png){ loading=lazy }
 
-    *A good test 3 answer: (1) the root cause ties the Leaf1 port change to a time, (2) the Meraki change log shows ports 1 and 3 changed from VLAN 1 to 999.*
+    *A good Test 3 answer: (1) one root cause, tied to a time: Leaf1 ports 1 and 3 moved from VLAN 1 to VLAN 999 with an Open policy, (2) the first piece of evidence, from the Meraki change log: both changes on Leaf1, VLAN 1 to 999. It says what it did not check, so the VLAN 999 part is an inference.*
 
     ![06-fault-nextstep](../img/06-fault-nextstep.png){ loading=lazy }
 
-    *A good test 4 answer: (1) a concrete fix that makes Leaf1 match Leaf2, then how to verify it, (2) no change made.*
+    *A good Test 4 answer: (1) no change made, (2) a concrete fix: Leaf1 ports 1 and 3 back to VLAN 1 and the custom access policy, with Leaf2 as the reference, (3) how to verify it, from the port configuration to a test client getting an address.*
 
 
 
