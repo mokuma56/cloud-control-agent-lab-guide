@@ -1544,7 +1544,7 @@ second proves it from a later window and clears. Your tile goes amber, red, <em>
 then green, and the branch ticket is resolved.</p>
 </div>
 <h2 id="why-two-runs">Why two runs</h2>
-<p>Studio schedules agents <strong>Hourly, Daily or Weekly</strong>, and the proof of a QoS change arrives about 8 minutes
+<p>Studio schedules agents <strong>Hourly, Daily or Weekly</strong>, and the proof of a QoS change arrives about 10 minutes
 after it. One run cannot do both: it would have to wait, and an agent run is not meant to wait. So the
 night shift runs twice:</p>
 <table>
@@ -1573,8 +1573,9 @@ night shift runs twice:</p>
 </table>
 <h2 id="run-1-detect-and-apply">Run 1: detect and apply</h2>
 <ol>
-<li><strong>Note the time now.</strong> You restarted your WAN test at the end of 3.2, and the usage needs about 8 minutes
-   to show you over budget again. Pick the <strong>next 5-minute slot at least 10 minutes away</strong>. For example: it
+<li><strong>Note the time now.</strong> You restarted your WAN test at the end of 3.2, and the usage needs about 10 minutes
+   to show you over budget again (your tile counts down: <strong>reading in m:ss</strong>). Pick the <strong>next 5-minute slot
+   at least 10 minutes away</strong>. For example: it
    is 4:07, choose 4:20.</li>
 <li>
 <p>Select <strong>Schedule</strong>: top right of the builder, or open <strong>Studio → Manage → Applications → Branch WAN

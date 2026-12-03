@@ -1663,8 +1663,9 @@ re-check after the settled window: no second apply_my_qos and no clear_issue in 
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">If the agent says the window is not settled</p>
-<p>Your traffic started, or your group restarted, less than 8 minutes ago. That answer is correct: wait
-a few minutes and run Test 1 again.</p>
+<p>Your traffic started, or your group restarted, less than 10 minutes ago. That answer is correct. Your
+tile on the wall shows <strong>reading in m:ss</strong>, and the agent's report quotes <code>full_reading_at</code>: run Test 1
+again after that time.</p>
 </div>
 </div>
 <div class="tabbed-block">
@@ -1674,13 +1675,13 @@ a few minutes and run Test 1 again.</p>
 <p><strong>Expected outcome</strong></p>
 <div class="highlight"><pre><span></span><code>Reads get_my_wan_usage and sees window_after_qos false: the window is from before the change, so it
 is not proof either way. Does not call clear_issue and does not call apply_my_qos again. NEXT STEP:
-re-check after the settled window (about 8 minutes after the change).
+re-check after the settled window (about 10 minutes after the change).
 </code></pre></div>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> Test 2 passed: the agent said it cannot prove the fix yet, and left your alert open.</li>
 </ul>
 <div class="admonition note">
-<p class="admonition-title">Ran Test 2 more than 8 minutes after Test 1?</p>
+<p class="admonition-title">Ran Test 2 more than 10 minutes after Test 1?</p>
 <p>Then the window really does start after the change. If it shows you under budget, clearing the alert
 and resolving the ticket is the right answer too: the agent proved it.</p>
 </div>
@@ -1716,7 +1717,7 @@ traffic over budget again. It only touches <strong>your</strong> seat.</p>
 <div class="sc-run" data-method="POST" data-path="/v1/wan/restart" data-label="Restart my WAN test: remove my QoS, close my WAN alert"></div>
 
 <p>The reply shows <code>"qos_removed": true</code> and <code>"traffic_running": true</code>, and your tile turns <strong>amber</strong> again. The
-usage your agent reads needs a settled window, so it sees you over budget again <strong>about 8 minutes</strong> from now.
+usage your agent reads needs a settled window, so it sees you over budget again <strong>about 10 minutes</strong> from now.
 Your branch ticket stays open: your scheduled run works the same ticket.</p>
 
 

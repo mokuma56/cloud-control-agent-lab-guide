@@ -1879,7 +1879,7 @@ wait for the switch and select <strong>Run it live again</strong> once more.</p>
 <p>The panel shows your seat's WAN Watch night from the lab server's record. It is empty if your seat never ran WAN
 traffic, or after a proctor reset or a lab server restart (both clear it). The Night Watch panels are not affected.</p>
 <h2 id="my-wan-tile-stays-striped-qos-applied-after-my-second-run">My WAN tile stays striped (QoS applied) after my second run</h2>
-<p>Open the run's report. <code>window_after_qos: false</code> means the run came less than about 8 minutes after
+<p>Open the run's report. <code>window_after_qos: false</code> means the run came less than about 10 minutes after
 <code>apply_my_qos</code>: the window it read is from before the change. <code>window_partial: true</code> means the window is not
 settled. Either way the agent is right to wait. Schedule one more run at least 10 minutes later. Do not apply QoS
 again: it does not speed up the proof.</p>
@@ -1888,8 +1888,9 @@ again: it does not speed up the proof.</p>
 room is in WAN Watch and it still fails, ask a proctor: they can remove your QoS and restart your seat's traffic
 from the Proctor Console.</p>
 <h2 id="get_my_wan_usage-says-no-data-yet-or-window_partial">get_my_wan_usage says "no data yet" or window_partial</h2>
-<p>Your seat's WAN traffic started, or your QoS changed, less than about 8 minutes ago. Flow records land about 3
-minutes late and the window is 5 minutes long. Wait and ask again; nothing is wrong.</p>
+<p>Your seat's WAN traffic started, or your QoS changed, less than about 10 minutes ago. Flow records land about 3
+minutes late and the window is 5 minutes long. The reply's <code>full_reading_at</code> (and your tile's <strong>reading in m:ss</strong>
+on the wall) says when the first full reading is in: ask again after that; nothing is wrong.</p>
 
 
 
