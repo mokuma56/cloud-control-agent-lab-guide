@@ -32,7 +32,8 @@ shows its plan and the commands it runs; open them to see which Cisco integratio
     - **A first look at real data:** Canvas picks the Meraki Cloud Fabric and may already read the change log.
       Open its plan and note which data it chose.
 
-    Either way, do not answer its question: send Test 2, which names the system and the data to read.
+    Either way, send Test 2 next. It names the system and the data to read, so it also answers Canvas's question
+    if it asked one.
 
 === "Test 2: correlate"
 
