@@ -65,7 +65,7 @@
     root.querySelector(".sc-popout").addEventListener("click", () => popout(c));
     root.querySelector(".sc-tickets").addEventListener("click", () => openTickets(c));
     const login = root.querySelector(".sc-login");
-    if (login) login.addEventListener("click", () => ssoLogin(c, saved.claim));
+    if (login) login.addEventListener("click", () => ssoLogin(c, saved.claim, null, login));
     if (!c.sso_login && saved.claim && !saved.refreshedM) refresh(root, saved);
     root.querySelectorAll(".sc-copy").forEach(b => b.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(String(c[b.dataset.k])); b.textContent = "Copied"; }
@@ -80,14 +80,26 @@
 
   /* One-click Cloud Control login: a top-level form POST (new tab) to the lab server's seat IdP with this
      browser's pickup claim. The server answers with a signed SAML login for this seat, and only while a
-     proctor has seat login armed. Nothing secret is in the URL. */
-  function ssoLogin(c, claim, action) {
+     proctor has seat login armed. Nothing secret is in the URL.
+     Sign-out first: if this browser still holds a Cloud Control session from another org (another lab's seat,
+     the student's own account), Cloud Control tries to add the seat as a second account, refuses
+     (user_not_approved) and shows its "Welcome back" email page. So the seat's tab opens Cloud Control's
+     sign-out first, then gets the seat login a few seconds later. Pop-up blocked: post straight away. */
+  const SIGNOUT_URL = "https://cloud.cisco.com/logout", SIGNOUT_WAIT_MS = 7000;
+  function ssoLogin(c, claim, action, btn) {
+    if (btn && btn.disabled) return;
+    const name = "ltrops2623-cc-" + String(c.seat).replace(/[^A-Za-z0-9-]/g, "");
     const f = document.createElement("form");
-    f.method = "POST"; f.action = action || c.sso_login; f.target = "_blank"; f.rel = "noopener";
+    f.method = "POST"; f.action = action || c.sso_login;
     for (const [k, v] of [["seat", c.seat], ["claim", claim || ""]]) {
       const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i);
     }
-    document.body.appendChild(f); f.submit(); f.remove();
+    const post = target => { f.target = target; document.body.appendChild(f); f.submit(); f.remove(); };
+    const w = window.open(SIGNOUT_URL, name);
+    if (!w) return post("_blank");
+    const label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Signing out of any earlier session…"; }
+    setTimeout(() => { post(name); if (btn) { btn.disabled = false; btn.textContent = label; } }, SIGNOUT_WAIT_MS);
   }
 
   /* Cards picked up before seat login was turned on have no Log in button: fetch the card again with the
