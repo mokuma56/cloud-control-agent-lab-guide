@@ -137,9 +137,9 @@ pasted is kept.
 The schedule usually saved anyway. Select **Retry** in the notice: the badge shows **Scheduled** and the Schedule
 card shows your run time. If it still says unavailable, reload the page.
 
-## "Run it live again" says the room is in WAN Watch (409)
+## "Run it live again" says the room is in WAN Watch or Quantum Watch (409)
 
-The proctor has not switched the room back to Night Watch yet (start of Part 4). Your Night Watch night is safe;
+The proctor has not switched the room back to Night Watch yet (start of Part 5). Your Night Watch night is safe;
 wait for the switch and select **Run it live again** once more.
 
 ## Mission Control's WAN Watch panel is empty
@@ -173,3 +173,10 @@ from the Proctor Console.
 Your seat's WAN traffic started, or your QoS changed, less than about 10 minutes ago. Flow records land about 3
 minutes late and the window is 5 minutes long. The reply's `full_reading_at` (and your tile's **reading in m:ss**
 on the wall) says when the first full reading is in: ask again after that; nothing is wrong.
+
+## A test or run says "UPSTREAM_UNAVAILABLE: The upstream API exceeded the total execution timeout"
+
+Studio could not reach the lab's API for about 30 seconds on that call. The error is marked retryable, and
+your agent correctly stops and changes nothing. Select **Run scenario** again (or, for a scheduled run, use
+**Restart my audit** and schedule the next slot). In the lab test it passed on the next try. If it repeats,
+tell a proctor.

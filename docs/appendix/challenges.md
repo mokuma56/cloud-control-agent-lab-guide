@@ -13,7 +13,7 @@ listed in the [Scenario reference](../reference/scenarios.md).
 | 5 | [A sharper severity rule](#5-a-sharper-severity-rule) | Canvas | 10 min | Your 1.4 prompt |
 | 6 | [Your own WAN integration](#6-your-own-wan-integration) | Branch WAN Watch | 25 min | Part 3 done |
 | 7 | [WAN approval through the ticket](#7-wan-approval-through-the-ticket) | Branch WAN Watch | 15 min | Challenge 4 and Part 3 done |
-| 8 | [Handover notes in your app](#8-handover-notes-in-your-app) | Mission Control | 5 min | Part 4 done |
+| 8 | [Handover notes in your app](#8-handover-notes-in-your-app) | Mission Control | 5 min | Part 5 done |
 
 !!! info "Getting a challenge ticket"
     Challenges 1 to 3 start with a caller's ticket in your queue. Ask a proctor for the one named in the
@@ -149,7 +149,7 @@ Restart your WAN test and run the agent twice, with your comment in between.
 
 ## 8. Handover notes in your app
 
-**Starts with:** Part 4 done.
+**Starts with:** Part 5 done.
 
 **Do:** in the Studio app builder, send `Add section D of the design.`
 

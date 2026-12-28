@@ -1,4 +1,4 @@
-# 4.1 Build Mission Control: an app for the morning after
+# 5.1 Build Mission Control: an app for the morning after
 
 !!! abstract "Goal"
     Build a Studio **app** from a design file, open it, and replay the night: play it back at 2x to 8x with a
@@ -6,17 +6,17 @@
 
 !!! note "Back to Night Watch"
     Mission Control replays your **Night Watch** night (Part 2) and shows your **WAN Watch** night (Part 3) in
-    its own panel. At the start of Part 4 the proctor stops the WAN traffic and switches the room wall back to
-    Night Watch, so your tile shows Lights Out as it ended; your WAN Watch record is kept. Your Night Watch agent
+    its own panel. At the start of Part 5 the proctor switches the room wall back to Night Watch, so your tile
+    shows Lights Out as it ended; your WAN Watch and Quantum Watch records are kept. Your Night Watch agent
     is the one that handles the live replay, so it must still be in Studio. **Run it live again** waits for the
-    switch: before it, the app says the room is still in WAN Watch.
+    switch: before it, the app says the room is still in WAN Watch or Quantum Watch.
 
 Your agent works at night. In the morning, the day shift wants to know three things: *what happened,
 can I trust what the agent did, and what does it mean for the business?* An agent answers in a report. An
 **app** answers on one screen, for anyone, every morning. Studio builds both: an agent decides and acts,
 an app shows and lets people act.
 
-| | Agent (Part 2) | App (Part 4) |
+| | Agent (Parts 2 to 4) | App (Part 5) |
 | --- | --- | --- |
 | Runs | On a schedule, by itself | When someone opens it |
 | Decides | Yes: what is wrong, what to do | No: it shows data and offers buttons |
@@ -38,11 +38,12 @@ same way as Path A in 2.3 (if you took Path B, this is your first REST integrati
 
     </div>
 
-2. **Review API**: 10 operations. Four are for the core app: `get_my_timeline`, `get_my_group_board`,
+2. **Review API**: 12 operations. Four are for the core app: `get_my_timeline`, `get_my_group_board`,
    `get_my_tickets` (your PseudoCo Service Desk queue, read-only) and `replay_my_attack`. Four more are
    read-only too: `get_my_security_events`, `get_business_services`, `get_oncall` and `get_recent_changes`,
    for sections B and C. The last two, `get_my_wan_timeline` and `get_room_wan`, read your WAN Watch night
-   for section E.
+   for section E. The last two, `get_my_crypto_timeline` and `get_room_crypto`, read your Quantum Watch audit;
+   this design does not use them yet.
 3. **Configure**:
 
     <div class="sc-copytable" markdown>
@@ -63,8 +64,8 @@ same way as Path A in 2.3 (if you took Path B, this is your first REST integrati
     Your agent must never restart its own attack, so `replay_my_attack` lives only here, where only the app
     can use it. The four read-only operations are the same data your agent reads through Lab Tools Production,
     served on the standard HTTPS port: Studio apps reach APIs on port 443 only. The app never gets
-    `stop_my_lane`, `signal_issue` or `apply_my_qos`: containment, alerts and QoS stay with your agents (Lab
-    Tools Production, your own My Lab Tools, and WAN Tools). The WAN Watch panel reads the lab server's own
+    `stop_my_lane`, `signal_issue`, `apply_my_qos` or `apply_my_tls_profile`: containment, alerts, QoS and TLS
+    changes stay with your agents (Lab Tools Production, your own My Lab Tools, WAN Tools and Crypto Tools). The WAN Watch panel reads the lab server's own
     record and the readings your agent got, so the app adds no load on Secure Network Analytics.
 
 ## 2. Download the design file

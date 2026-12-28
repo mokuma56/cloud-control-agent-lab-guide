@@ -10,7 +10,8 @@
 | **1. Test your prompt in AI Canvas** | Found a broken Leaf1 change from Cisco data alone, added business context from Lab Tools, and saved a **general triage method** | A good prompt is a method, not an answer: it works for problems it has never seen |
 | **2. Build an agent that runs it** | Turned that method into a Studio agent, tested it three ways, gave it your own integration, and scheduled it | An agent you describe in plain words can find, **contain**, verify and clear an attack on its own, inside limits you set |
 | **3. WAN Watch** | Built a second agent that found your seat over budget on the branch SD-WAN link, applied QoS to your own seat and proved it from flow data | The same method works on a different problem, domain and action: scope, evidence with its source, one bounded action, proof |
-| **4. Build an App** | Built Mission Control from a design file and replayed the night | People need to **see and trust** what an agent did: an app built from a file is repeatable for anyone |
+| **4. Quantum Watch** | Built a third agent that measured your service's TLS, fixed its key exchange to hybrid post-quantum, proved it with a new handshake and told the auditor *partial*, not *compliant* | An agent's verdict is only as good as its evidence and its honesty about what cannot be fixed yet |
+| **5. Build an App** | Built Mission Control from a design file that shows your Night Watch and WAN Watch nights, and replayed the night | People need to **see and trust** what an agent did: an app built from a file is repeatable for anyone |
 
 The same thread ran through all four: Cisco telemetry for *what is happening*, one outside source for
 *what only the business knows*, and a fixed report (STATUS, SEVERITY, SUMMARY, CAUSE, EVIDENCE, NEXT STEP)

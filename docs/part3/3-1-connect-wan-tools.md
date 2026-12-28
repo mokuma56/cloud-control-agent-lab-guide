@@ -82,4 +82,4 @@ uses the **same seat token** and the same pattern as in 1.1.
 
 !!! tip "Keep your Night Watch agent as it is"
     WAN traffic does not cross the data center firewall, so your Night Watch agent sees nothing to do and
-    reports healthy if it runs. You need it again in Part 4 (Replay the night), so do not delete it.
+    reports healthy if it runs. You need it again in Part 5 (Replay the night), so do not delete it.

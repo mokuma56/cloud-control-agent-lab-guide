@@ -83,6 +83,8 @@ flowchart TB
   Gen -- "WAN bulk traffic" --> Edge --> SNA
   Broker -- "WAN usage, your source IP only" --> SNA
   Broker -- "apply_my_qos" --> Gen
+  Studio -- "Crypto Tools (OpenAPI, Part 4)" --> Broker
+  Broker -- "TLS handshake, your service only" --> PQ["Lab TLS services<br/>(OpenSSL 3.5)"]
 ```
 
 - **AI Canvas** does the Cisco multi-domain work with its built-in integrations (Meraki, Secure
@@ -102,6 +104,9 @@ flowchart TB
 - **WAN Tools** (Part 3) is a third tenant integration for your second agent: your seat's WAN usage from
   Secure Network Analytics, the branch link as a whole, and one action, `apply_my_qos`, which moves only your
   seat's traffic into the SD-WAN Bulk class.
+- **Crypto Tools** (Part 4) is a fourth tenant integration for your third agent: a live TLS handshake
+  against your seat's customer-facing service, PseudoCo's crypto policy, and one action,
+  `apply_my_tls_profile`, which moves only your service to hybrid post-quantum key exchange.
 - **Lanes:** in Part 2 the traffic generator sends one stream of simulated attack traffic per seat, called
   a *lane*. Each lane comes from that seat's own source IP and goes through the firewall to the service its table protects.
 - **Your seat token** is the key. Everyone uses the same URLs; the token decides which seat, which
@@ -126,8 +131,12 @@ flowchart TB
 | 3:10 | 10 | 4 | [3.1 Connect WAN Tools](part3/3-1-connect-wan-tools.md) | WAN Tools configured; your first WAN usage reading |
 | 3:20 | 15 | 4 | [3.2 Shape and test the WAN agent](part3/3-2-shape-test.md) | A second agent, three tests passed, Schedule unlocked |
 | 3:35 | 10 | 4 | [3.3 Schedule it and watch](part3/3-3-schedule-watch.md) | Amber, red, QoS applied, green; branch ticket resolved |
-| 3:45 | 10 | 5 | [4.1 Build Mission Control](part4/4-1-mission-control.md) | An app built from a design file; the night played back and replayed live |
-| 3:55 | 5 | - | [Conclusion](conclusion.md) | What you built; one agent idea for your own company; wrap |
+| 3:45 | 5 | - | The proctor switches the room to Quantum Watch | The wall shows each table's service; the audit tickets land |
+| 3:50 | 10 | 5 | [4.1 Connect Crypto Tools](part4/4-1-connect-crypto-tools.md) | Crypto Tools configured; your service's first handshake next to Cisco's cloud |
+| 4:00 | 15 | 5 | [4.2 Shape and test the Quantum Watch agent](part4/4-2-shape-test.md) | A third agent, three tests passed, Schedule unlocked |
+| 4:15 | 10 | 5 | [4.3 Run it on the auditor's ticket](part4/4-3-run-audit.md) | Amber, red, fix applied, green *Partial, tracked*; audit ticket resolved |
+| 4:25 | 15 | 6 | [5.1 Build Mission Control](part5/5-1-mission-control.md) | An app built from a design file that shows your Night Watch and WAN Watch nights; the night played back and replayed live |
+| 4:40 | 5 | - | [Conclusion](conclusion.md) | What you built; one agent idea for your own company; wrap |
 
 Finished early? The [Appendix: Challenges](appendix/challenges.md) has eight more, 5 to 25 minutes each.
 
