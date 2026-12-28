@@ -13,7 +13,7 @@
         <link rel="prev" href="../part3/3-3-schedule-watch/">
       
       
-        <link rel="next" href="4-1-mission-control/">
+        <link rel="next" href="4-1-connect-crypto-tools/">
       
       
         
@@ -24,7 +24,7 @@
     
     
       
-        <title>Part 4: Build an App - LTROPS-2623 Build a Network Agent in Cisco Cloud Control That Troubleshoots Anything While You Sleep</title>
+        <title>Part 4: Quantum Watch, an agent for the crypto audit - LTROPS-2623 Build a Network Agent in Cisco Cloud Control That Troubleshoots Anything While You Sleep</title>
       
     
     
@@ -87,7 +87,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#part-4-build-an-app" class="md-skip">
+        <a href="#part-4-quantum-watch-an-agent-for-the-crypto-audit" class="md-skip">
           Skip to content
         </a>
       
@@ -122,7 +122,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Part 4: Build an App
+              Part 4: Quantum Watch, an agent for the crypto audit
             
           </span>
         </div>
@@ -353,6 +353,8 @@
   
     
     
+      
+        
       
         
       
@@ -1068,6 +1070,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1090,7 +1096,7 @@
   <span class="md-ellipsis">
     
   
-    Part 4 - Build an App
+    Part 4 - Quantum Watch
   
 
     
@@ -1112,7 +1118,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Part 4 - Build an App
+    Part 4 - Quantum Watch
   
 
           </label>
@@ -1127,14 +1133,173 @@
   
   
     <li class="md-nav__item">
-      <a href="4-1-mission-control/" class="md-nav__link">
+      <a href="4-1-connect-crypto-tools/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4.1 Build Mission Control
+    4.1 Connect Crypto Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4-2-shape-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.2 Shape and test the Quantum Watch agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4-3-run-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.3 Run it on the auditor's ticket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part5/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 - Build an App
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 5 - Build an App
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part5/5-1-mission-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.1 Build Mission Control
   
 
     
@@ -1445,16 +1610,28 @@
 
 
 
-<h1 id="part-4-build-an-app">Part 4: Build an App</h1>
-<p><strong>The morning after.</strong> Your agent worked the night shift on its own. Now the day shift arrives and asks:
-<em>what happened, how fast, can we trust it, and can we see it again?</em> An agent answers in a report. An
-<strong>app</strong> answers on one screen that anyone can open.</p>
-<p>In Part 4 you build that app in Cloud Control Studio, not by writing code but from a <strong>design file</strong>: a
-Markdown document that says what the app is for, which data feeds each part of the screen, and what the
-buttons do. Studio turns it into a working app, tests it and runs it. The app puts your night and your
-PseudoCo Service Desk tickets on one timeline. Then you press <strong>Replay the night</strong>: play the night back at
-up to 8x with a slider to rewind, and run it again live to watch your own agent catch your attack, with a
-stopwatch.</p>
+<h1 id="part-4-quantum-watch-an-agent-for-the-crypto-audit">Part 4: Quantum Watch, an agent for the crypto audit</h1>
+<p><strong>Incident 4: the auditor calls.</strong> The branch is fast again. Now the proctor switches the room to <strong>Quantum
+Watch</strong>, and a ticket from <strong>PseudoCo Internal Audit</strong> lands in your queue: <em>is your customer-facing service
+quantum-safe?</em></p>
+<p>The threat is called <strong>harvest now, decrypt later</strong>. Anyone can record encrypted traffic today and keep it.
+If the key exchange is classical (RSA, or elliptic curves such as X25519), a large enough quantum computer
+will be able to decrypt that recording later. Payment and customer data kept for ten years has to be
+protected <strong>now</strong>. The answer that exists today is a <strong>hybrid post-quantum key exchange</strong>:
+<strong>X25519MLKEM768</strong>, which combines classical X25519 with <strong>ML-KEM</strong> (NIST FIPS 203). Cisco Cloud Control
+already negotiates it.</p>
+<p>Each table owns one customer-facing service (<em>PseudoCo Payments API</em> at table 1, <em>Customer Portal</em> at table 2,
+and so on), and each seat audits its own copy of it. Every seat starts with a finding. You build a <strong>third agent</strong> with the same pattern as Parts 2 and 3: scope first,
+evidence from a live measurement, one safe action on your own service, and proof before it clears the alert.
+The evidence is a real <strong>TLS handshake</strong> against your service. The action is to move your service to the
+hybrid profile. The proof is a new handshake that shows <code>pq_hybrid: true</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">The honest end state is <em>Partial</em></p>
+<p>No public certificate authority issues post-quantum (<strong>ML-DSA</strong>, FIPS 204) certificates yet. So even after
+the fix, your service's certificate signature stays classical. Your agent must say <strong>Partial, tracked</strong>,
+never <em>Compliant</em>. That is the answer customers need to hear today: safe from harvest-now traffic
+decryption, not yet post-quantum end to end.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -1465,29 +1642,45 @@ stopwatch.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="4-1-mission-control/">4.1 Build Mission Control</a></td>
+<td><a href="4-1-connect-crypto-tools/">4.1 Connect Crypto Tools</a></td>
 <td>10</td>
-<td>An app built from a design file; the night played back and replayed live</td>
+<td>Crypto Tools configured with your seat token; your service's first handshake reading next to Cisco's cloud</td>
+</tr>
+<tr>
+<td><a href="4-2-shape-test/">4.2 Shape and test the Quantum Watch agent</a></td>
+<td>15</td>
+<td>A third agent: description, three tests passed, Schedule unlocked</td>
+</tr>
+<tr>
+<td><a href="4-3-run-audit/">4.3 Run it on the auditor's ticket</a></td>
+<td>10</td>
+<td>Your tile goes amber, red, <em>Fix applied</em> (striped), then green; the audit ticket resolved with before and after evidence</td>
 </tr>
 </tbody>
 </table>
 <pre class="mermaid"><code>sequenceDiagram
   autonumber
-  participant Y as You
-  participant M as Mission Control app
-  participant C as Night Watch Console
-  participant A as Your agent (scheduled)
-  Y-&gt;&gt;M: open the app
-  M-&gt;&gt;C: get_my_timeline / get_my_tickets / get_my_group_board
-  C--&gt;&gt;M: what happened, how fast, my tickets, my group
-  Y-&gt;&gt;M: Replay the night: Playback at 2x-8x (no calls)
-  Y-&gt;&gt;M: Run it live again
-  M-&gt;&gt;C: replay_my_attack (reset my card, restart my attack)
-  A-&gt;&gt;A: next scheduled run: find, signal, stop, verify, clear
-  M-&gt;&gt;C: get_my_timeline + get_my_tickets every 10 s
-  C--&gt;&gt;M: red, ticket notes, striped, green
-  M--&gt;&gt;Y: "Your agent handled it in m:ss"</code></pre>
-<p>The app never stops an attack itself. It shows and it replays; your agent still does the work.</p>
+  participant A as Your Quantum Watch agent
+  participant C as Crypto Tools
+  participant S as Your service (TLS)
+  participant D as PseudoCo Service Desk
+  A-&gt;&gt;C: get_my_service, get_crypto_policy
+  C--&gt;&gt;A: my one service, policy SEC-CRYPTO-07
+  A-&gt;&gt;C: check_my_service_crypto
+  C-&gt;&gt;S: live TLS handshake
+  S--&gt;&gt;A: TLS 1.3, X25519, pq_hybrid false
+  A-&gt;&gt;C: signal_issue
+  Note over C: your tile turns red on the room wall
+  A-&gt;&gt;C: apply_my_tls_profile hybrid (my service only)
+  Note over C: your tile shows Fix applied, verifying
+  A-&gt;&gt;C: check_my_service_crypto again
+  C-&gt;&gt;S: new handshake
+  S--&gt;&gt;A: X25519MLKEM768, pq_hybrid true
+  A-&gt;&gt;C: clear_issue
+  A-&gt;&gt;D: before/after notes, comment to the auditor, resolved
+  Note over C: your tile turns green: Partial, tracked</code></pre>
+<p>Nothing real changes in this part. Your service is one of four TLS listeners in a lab container. "Applying the
+fix" points <strong>your</strong> seat at the hybrid listener; nobody else's service, and no Cisco device, is touched.</p>
 
 
 
@@ -1542,13 +1735,13 @@ stopwatch.</p>
         
         
           
-          <a href="4-1-mission-control/" class="md-footer__link md-footer__link--next" aria-label="Next: 4.1 Build Mission Control">
+          <a href="4-1-connect-crypto-tools/" class="md-footer__link md-footer__link--next" aria-label="Next: 4.1 Connect Crypto Tools">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                4.1 Build Mission Control
+                4.1 Connect Crypto Tools
               </div>
             </div>
             <div class="md-footer__button md-icon">
