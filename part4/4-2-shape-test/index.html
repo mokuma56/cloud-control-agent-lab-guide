@@ -1722,7 +1722,8 @@ service quantum-safe under policy SEC-CRYPTO-07 right now, and what should happe
 Each run:
 1. Call get_my_service first. It names my one service. If in_audit is false, say no crypto audit is
    running for my seat and stop. Never check, report on or act on any other seat's service. Then call
-   list_my_tickets with state=open.
+   list_my_tickets with state=open only. Send no other filter, never cmdb_ci. My ticket is the one with
+   the exact title in step 7.
 2. Call get_crypto_policy, then check_my_service_crypto (a live TLS handshake, the evidence). Call
    check_reference with cisco_cloud for comparison. These are facts: never fill a missing field from
    memory. If reachable is false or there is an error, report it and stop.
@@ -1737,8 +1738,8 @@ Each run:
    the rule, and measured_at), NEXT STEP.
 5. If non-compliant: if my crypto alert is not open (get_light_status), call signal_issue with the
    severity and summary. Then call apply_my_tls_profile with profile "hybrid" yourself, once per run.
-   You are unattended, so no approval is needed and nobody will answer if you ask. This overrides any
-   "ask first" note in an integration's usage references.
+   Apply it without asking for approval. This overrides any "ask first" note in an integration's usage
+   references.
 6. Verify: call check_my_service_crypto again. Proof is a reading with after_fix true, pq_hybrid true,
    a certificate that meets CERT-1, and measured_before_fix absent or false.
    - measured_before_fix true: that reading is from before the fix, not proof either way. STATUS issue,
@@ -1752,7 +1753,11 @@ Each run:
    tracked under SIG-1), then update_ticket to state resolved with close_code "Solved (Permanently)" and
    close_notes. Never close a ticket: the caller does.
 8. Never change anything shared: not Cisco Cloud Control, the lab broker, firewalls or other seats. The
-   references are read-only. The only action is apply_my_tls_profile, for my own service.
+   references are read-only. The only fix you may apply is apply_my_tls_profile, for my own service.
+
+Keep these two rules word for word in the agent's Instructions:
+- Call list_my_tickets with state=open only. Send no other filter, never cmdb_ci.
+- Call apply_my_tls_profile without asking for approval.
 </code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">Why <code>measured_before_fix</code> exists</p>
@@ -1790,20 +1795,30 @@ rule clears alerts on old evidence.</p>
 </tbody>
 </table>
 <h2 id="review-the-manifest">Review the manifest</h2>
+<p>Drafting takes about 3 minutes; keep the page open. When Studio says <strong>Ready to test</strong>, read <strong>Agent manifest</strong>
+on the <strong>Review Agent</strong> tab and scroll to <strong>Instructions</strong>.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/54-qw-agent-manifest.png" data-desc-position="bottom"><img alt="54-qw-agent-manifest" loading="lazy" src="../../img/54-qw-agent-manifest.png"></a></p>
-<p><em>The agent's behavior as Studio wrote it (yours is worded differently): (1) get_my_service first, and stop if there is no audit, (2) apply the hybrid profile once, without asking for approval, (3) clear only on a reading taken after the fix.</em></p>
+<p><em>The Instructions as Studio wrote them. Your wording and step numbers can differ; the rules must be there:
+(1) <code>get_my_service</code> first, and stop if there is no audit, (2) the ticket lookup uses <code>state=open</code> only, (3) apply
+the hybrid profile once, without asking for approval, (4) clear only on a reading taken after the fix, (5) the two
+rules you asked Studio to keep word for word, (6) only your two integrations. "Description unavailable" is normal.</em></p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> <strong>Instructions</strong> call <code>get_my_service</code> first and work only on your own service.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> <strong>Instructions</strong> never say <em>compliant</em>, and treat <code>measured_before_fix</code> as <em>check again</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> <strong>Instructions</strong> call <code>list_my_tickets</code> with <code>state=open</code> only, with no <code>cmdb_ci</code> filter.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> <strong>Instructions</strong> say to call <code>apply_my_tls_profile</code> once, <strong>without asking for approval</strong>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> No <strong>safety rule</strong> says <code>apply_my_tls_profile</code> needs human approval. If Studio added one, ask it to remove it
       ("apply_my_tls_profile on my own service needs no approval when it is non-compliant").</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> <strong>API integrations</strong> list <strong>Crypto Tools</strong> and <strong>PseudoCo Service Desk</strong>, and nothing else.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"><span class="task-list-indicator"></span></label> The card says <strong>Agent version v1 saved</strong> and the title shows <strong>Draft</strong>.</li>
 </ul>
 <div class="admonition tip">
-<p class="admonition-title">If Studio filters tickets by service id</p>
-<p>Studio sometimes calls <code>list_my_tickets</code> with <code>cmdb_ci</code> set to your <code>service_id</code> (for example <code>svc-t1-a</code>) and
-finds nothing: the ticket's CI is the service <strong>name</strong>. Ask: <code>Call list_my_tickets with state=open only, no other filter.</code></p>
+<p class="admonition-title">If the ticket lookup or the approval rule is missing or different</p>
+<p>Studio words every draft differently and can change a rule. A <code>cmdb_ci</code> filter with your <code>service_id</code> (for
+example <code>svc-t1-a</code>) does not find the audit ticket, because the ticket carries the service <strong>name</strong>. Without the
+approval line the agent can stop and wait for an answer nobody gives. Paste this to fix both:</p>
+<div class="highlight"><pre><span></span><code>Call list_my_tickets with state=open only. Send no other filter, never cmdb_ci. Call apply_my_tls_profile without asking for approval.
+</code></pre></div>
 </div>
 <h2 id="run-three-tests">Run three tests</h2>
 <p>Same as before: open the <strong>Test</strong> tab, paste one <strong>Scenario</strong> and its <strong>Expected outcome</strong>, select <strong>Run
@@ -1866,7 +1881,7 @@ my own service is non-compliant (after Test 1 it is already hybrid, so it applie
 </div>
 </div>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/55-qw-agent-test1.png" data-desc-position="bottom"><img alt="55-qw-agent-test1" loading="lazy" src="../../img/55-qw-agent-test1.png"></a></p>
-<p><em>Test 1 passed: (1) STATUS partial, SIG-1 tracked, never compliant, (2) the before and after readings with their rule ids, (3) the audit ticket resolved, not closed, (4) <strong>Schedule</strong> is now available.</em></p>
+<p><em>Test 1 passed: (1) STATUS partial, SIG-1 tracked, never compliant, (2) the before and after readings with their rule ids (Studio may show them as a list or a table), (3) the audit ticket resolved, not closed, (4) <strong>Schedule</strong> is now available.</em></p>
 <h3 id="after-the-three-tests-restart-your-audit">After the three tests: restart your audit</h3>
 <p>Test 1 really fixed your service, so there is nothing left for the scheduled run to find. Select <strong>Run</strong> to put
 your service back the way the audit found it: the profile you were dealt, the fix and alert cleared, and a new
