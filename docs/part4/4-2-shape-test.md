@@ -20,7 +20,8 @@ service quantum-safe under policy SEC-CRYPTO-07 right now, and what should happe
 Each run:
 1. Call get_my_service first. It names my one service. If in_audit is false, say no crypto audit is
    running for my seat and stop. Never check, report on or act on any other seat's service. Then call
-   list_my_tickets with state=open.
+   list_my_tickets with state=open only. Send no other filter, never cmdb_ci. My ticket is the one with
+   the exact title in step 7.
 2. Call get_crypto_policy, then check_my_service_crypto (a live TLS handshake, the evidence). Call
    check_reference with cisco_cloud for comparison. These are facts: never fill a missing field from
    memory. If reachable is false or there is an error, report it and stop.
@@ -35,8 +36,8 @@ Each run:
    the rule, and measured_at), NEXT STEP.
 5. If non-compliant: if my crypto alert is not open (get_light_status), call signal_issue with the
    severity and summary. Then call apply_my_tls_profile with profile "hybrid" yourself, once per run.
-   You are unattended, so no approval is needed and nobody will answer if you ask. This overrides any
-   "ask first" note in an integration's usage references.
+   Apply it without asking for approval. This overrides any "ask first" note in an integration's usage
+   references.
 6. Verify: call check_my_service_crypto again. Proof is a reading with after_fix true, pq_hybrid true,
    a certificate that meets CERT-1, and measured_before_fix absent or false.
    - measured_before_fix true: that reading is from before the fix, not proof either way. STATUS issue,
@@ -50,7 +51,11 @@ Each run:
    tracked under SIG-1), then update_ticket to state resolved with close_code "Solved (Permanently)" and
    close_notes. Never close a ticket: the caller does.
 8. Never change anything shared: not Cisco Cloud Control, the lab broker, firewalls or other seats. The
-   references are read-only. The only action is apply_my_tls_profile, for my own service.
+   references are read-only. The only fix you may apply is apply_my_tls_profile, for my own service.
+
+Keep these two rules word for word in the agent's Instructions:
+- Call list_my_tickets with state=open only. Send no other filter, never cmdb_ci.
+- Call apply_my_tls_profile without asking for approval.
 ```
 
 !!! info "Why `measured_before_fix` exists"
@@ -72,21 +77,33 @@ Studio may draft the agent straight away. If it asks first, answer:
 
 ## Review the manifest
 
+Drafting takes about 3 minutes; keep the page open. When Studio says **Ready to test**, read **Agent manifest**
+on the **Review Agent** tab and scroll to **Instructions**.
+
 ![54-qw-agent-manifest](../img/54-qw-agent-manifest.png){ loading=lazy }
 
-*The agent's behavior as Studio wrote it (yours is worded differently): (1) get_my_service first, and stop if there is no audit, (2) apply the hybrid profile once, without asking for approval, (3) clear only on a reading taken after the fix.*
+*The Instructions as Studio wrote them. Your wording and step numbers can differ; the rules must be there:
+(1) `get_my_service` first, and stop if there is no audit, (2) the ticket lookup uses `state=open` only, (3) apply
+the hybrid profile once, without asking for approval, (4) clear only on a reading taken after the fix, (5) the two
+rules you asked Studio to keep word for word, (6) only your two integrations. "Description unavailable" is normal.*
 
 - [ ] **Instructions** call `get_my_service` first and work only on your own service.
 - [ ] **Instructions** never say *compliant*, and treat `measured_before_fix` as *check again*.
+- [ ] **Instructions** call `list_my_tickets` with `state=open` only, with no `cmdb_ci` filter.
+- [ ] **Instructions** say to call `apply_my_tls_profile` once, **without asking for approval**.
 - [ ] No **safety rule** says `apply_my_tls_profile` needs human approval. If Studio added one, ask it to remove it
       ("apply_my_tls_profile on my own service needs no approval when it is non-compliant").
 - [ ] **API integrations** list **Crypto Tools** and **PseudoCo Service Desk**, and nothing else.
 - [ ] The card says **Agent version v1 saved** and the title shows **Draft**.
 
-!!! tip "If Studio filters tickets by service id"
-    Studio sometimes calls `list_my_tickets` with `cmdb_ci` set to your `service_id` (for example `svc-t1-a`) and
-    finds nothing: the ticket's CI is the service **name**. Ask: `Call list_my_tickets with state=open only, no
-    other filter.`
+!!! tip "If the ticket lookup or the approval rule is missing or different"
+    Studio words every draft differently and can change a rule. A `cmdb_ci` filter with your `service_id` (for
+    example `svc-t1-a`) does not find the audit ticket, because the ticket carries the service **name**. Without the
+    approval line the agent can stop and wait for an answer nobody gives. Paste this to fix both:
+
+    ```text
+    Call list_my_tickets with state=open only. Send no other filter, never cmdb_ci. Call apply_my_tls_profile without asking for approval.
+    ```
 
 ## Run three tests
 
@@ -161,7 +178,7 @@ scenario**, compare, then clear both boxes for the next test.
 
 ![55-qw-agent-test1](../img/55-qw-agent-test1.png){ loading=lazy }
 
-*Test 1 passed: (1) STATUS partial, SIG-1 tracked, never compliant, (2) the before and after readings with their rule ids, (3) the audit ticket resolved, not closed, (4) **Schedule** is now available.*
+*Test 1 passed: (1) STATUS partial, SIG-1 tracked, never compliant, (2) the before and after readings with their rule ids (Studio may show them as a list or a table), (3) the audit ticket resolved, not closed, (4) **Schedule** is now available.*
 
 ### After the three tests: restart your audit
 
