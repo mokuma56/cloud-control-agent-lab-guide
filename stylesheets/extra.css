@@ -96,3 +96,6 @@
 [data-md-color-scheme="slate"] .md-typeset .md-button:hover,
 [data-md-color-scheme="slate"] .md-typeset .md-button:focus {
   color: #0b172c; background-color: #5fd6f5; border-color: #5fd6f5; }
+
+/* Prompt and code boxes: wrap long lines so the whole prompt shows without scrolling sideways (Copy still copies the original) */
+.md-typeset .highlight pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
